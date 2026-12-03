@@ -7,15 +7,15 @@ import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import type { OptionValue, Options, PackOption, TextResult, TextSpec } from "@/lib/tools/packs/types";
 import { defaultOptions, localize, normalizeResult, resultText } from "@/lib/tools/packs/runtime";
 import { content } from "@/lib/content";
-import { FieldRow, NumberInput, OptionsPanel, Select, TextInput, Toggle } from "@/components/options-panel";
+import { ColorInput, FieldRow, NumberInput, OptionsPanel, Select, TextInput, Toggle } from "@/components/options-panel";
 import { useTextHandoff } from "@/lib/handoff";
 import { downloadBlob } from "@/lib/tools/utils";
 import { barcodeSvg } from "@/lib/tools/packs/barcode-svg";
 
 export type EngineProps = { locale: Locale; tool: ToolDefinition; i18n: ToolI18n };
 
-type EngineUi = (typeof content)[Locale]["engine"];
-type Label = (key: string, fallback?: string) => string;
+export type EngineUi = (typeof content)[Locale]["engine"];
+export type Label = (key: string, fallback?: string) => string;
 
 const secureRandom = () => globalThis.crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
 const svgUrl = (svg: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -75,11 +75,11 @@ function QrResult({ data, ui }: { data: string; ui: EngineUi }) {
 
 const OPEN_ACCEPT = ".txt,.md,.markdown,.html,.htm,.csv,.json,.xml,.yaml,.yml,.log,text/*";
 
-function labeler(i18n: ToolI18n): Label {
+export function labeler(i18n: ToolI18n): Label {
   return (key, fallback) => i18n.options?.[key] ?? fallback ?? key;
 }
 
-function OptionControl({
+export function OptionControl({
   option,
   value,
   onChange,
@@ -120,6 +120,12 @@ function OptionControl({
       return (
         <FieldRow label={title}>
           <TextInput value={String(value)} onChange={onChange} />
+        </FieldRow>
+      );
+    case "color":
+      return (
+        <FieldRow label={title}>
+          <ColorInput value={String(value)} onChange={onChange} />
         </FieldRow>
       );
     case "date":

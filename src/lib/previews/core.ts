@@ -76,6 +76,25 @@ const builders: Record<string, Builder> = {
 
   "convert-format": () => ({ kind: "photo", overlay: "convert", text: "PNG", detail: "WEBP" }),
   "heic-to-jpg": () => ({ kind: "photo", overlay: "convert", text: "HEIC", detail: "JPG" }),
+  "jpg-to-png": () => ({ kind: "photo", overlay: "convert", text: "JPG", detail: "PNG" }),
+  "png-to-jpg": () => ({ kind: "photo", overlay: "convert", text: "PNG", detail: "JPG" }),
+  "jpg-to-webp": () => ({ kind: "photo", overlay: "convert", text: "JPG", detail: "WEBP" }),
+  "png-to-webp": () => ({ kind: "photo", overlay: "convert", text: "PNG", detail: "WEBP" }),
+  "webp-to-jpg": () => ({ kind: "photo", overlay: "convert", text: "WEBP", detail: "JPG" }),
+  "webp-to-png": () => ({ kind: "photo", overlay: "convert", text: "WEBP", detail: "PNG" }),
+  "avif-to-jpg": () => ({ kind: "photo", overlay: "convert", text: "AVIF", detail: "JPG" }),
+  "avif-to-png": () => ({ kind: "photo", overlay: "convert", text: "AVIF", detail: "PNG" }),
+  "bmp-to-png": () => ({ kind: "photo", overlay: "convert", text: "BMP", detail: "PNG" }),
+  "gif-to-png": () => ({ kind: "photo", overlay: "convert", text: "GIF", detail: "PNG" }),
+  "remove-metadata": (say) => ({
+    kind: "photo",
+    overlay: "exif",
+    rows: [
+      [say("Kamera", "Camera"), say("silindi", "removed")],
+      ["GPS", say("silindi", "removed")],
+      [say("Kalite", "Quality"), "100%"]
+    ]
+  }),
   "image-to-pdf": () => ({ kind: "pages", op: "fromImages" }),
   "pdf-to-image": () => ({ kind: "pages", op: "toImage" }),
   "svg-to-png": () => ({ kind: "photo", overlay: "convert", text: "SVG", detail: "PNG" }),

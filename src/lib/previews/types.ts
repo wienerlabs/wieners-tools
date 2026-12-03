@@ -77,6 +77,7 @@ export type PreviewSpec =
   | { kind: "color"; hex: string; rows: Array<[string, string]> }
   | { kind: "routes"; items: Array<[string, string]> }
   | { kind: "doc"; blocks: Array<{ tag: "h" | "p" | "li" | "quote" | "code"; text: string }> }
-  | { kind: "barcode"; svg: string; caption: string };
+  | { kind: "barcode"; svg: string; caption: string }
+  | { kind: "effect"; src: string; before?: string; cutout: boolean };
 
 export type PreviewKind = PreviewSpec["kind"];

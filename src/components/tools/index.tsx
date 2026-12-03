@@ -151,6 +151,17 @@ export const TOOL_COMPONENTS: Record<string, ComponentType<ToolComponentProps>> 
   "tone-generator": dynamic(() => import("./tone-generator"), { ssr: false, loading: Loader }),
   "noise-generator": dynamic(() => import("./noise-generator"), { ssr: false, loading: Loader }),
   "qr-scanner": dynamic(() => import("./qr-scanner"), { ssr: false, loading: Loader }),
+  "jpg-to-png": dynamic(() => import("./convert-format"), { ssr: false, loading: Loader }),
+  "png-to-jpg": dynamic(() => import("./convert-format"), { ssr: false, loading: Loader }),
+  "jpg-to-webp": dynamic(() => import("./convert-format"), { ssr: false, loading: Loader }),
+  "png-to-webp": dynamic(() => import("./convert-format"), { ssr: false, loading: Loader }),
+  "webp-to-jpg": dynamic(() => import("./convert-format"), { ssr: false, loading: Loader }),
+  "webp-to-png": dynamic(() => import("./convert-format"), { ssr: false, loading: Loader }),
+  "avif-to-jpg": dynamic(() => import("./convert-format"), { ssr: false, loading: Loader }),
+  "avif-to-png": dynamic(() => import("./convert-format"), { ssr: false, loading: Loader }),
+  "bmp-to-png": dynamic(() => import("./convert-format"), { ssr: false, loading: Loader }),
+  "gif-to-png": dynamic(() => import("./convert-format"), { ssr: false, loading: Loader }),
+  "remove-metadata": dynamic(() => import("./remove-metadata"), { ssr: false, loading: Loader }),
 
   // Video Downloader — landing page for the wiener-dl-mac native app
   "video-downloader": dynamic(() => import("./video-downloader"), { ssr: false, loading: Loader })
@@ -161,7 +172,8 @@ const ENGINE_COMPONENTS: Record<EngineId, ComponentType<ToolComponentProps>> = {
   text: dynamic(() => import("./engines/text"), { ssr: false, loading: Loader }),
   markdown: dynamic(() => import("./engines/markdown"), { ssr: false, loading: Loader }),
   calc: dynamic(() => import("./engines/calc"), { ssr: false, loading: Loader }),
-  generate: dynamic(() => import("./engines/generate"), { ssr: false, loading: Loader })
+  generate: dynamic(() => import("./engines/generate"), { ssr: false, loading: Loader }),
+  image: dynamic(() => import("./engines/image"), { ssr: false, loading: Loader })
 };
 
 export function getToolComponent(slug: string, engine?: EngineId): ComponentType<ToolComponentProps> | null {

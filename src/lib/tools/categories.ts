@@ -356,7 +356,7 @@ export const categoryContent: Record<Locale, CategoryBundle> = { tr, en, de, ar 
 
 export const groupOrder = [
   "count", "clean", "lines", "case", "extract", "fancy", "encode", "markdown", "finance", "business", "math", "dates", "units", "health",
-  "everyday", "design", "random", "codes"
+  "everyday", "design", "random", "codes", "effects", "frames", "background"
 ];
 
 export const categoryGroups: Record<Locale, Record<string, string>> = {
@@ -378,7 +378,10 @@ export const categoryGroups: Record<Locale, Record<string, string>> = {
     everyday: "Günlük",
     design: "Tasarım birimleri",
     random: "Rastgele",
-    codes: "QR ve barkod"
+    codes: "QR ve barkod",
+    effects: "Efektler",
+    frames: "Çerçeve ve şekil",
+    background: "Arka plan"
   },
   en: {
     case: "Letter case",
@@ -398,7 +401,10 @@ export const categoryGroups: Record<Locale, Record<string, string>> = {
     everyday: "Everyday",
     design: "Design units",
     random: "Random",
-    codes: "QR codes and barcodes"
+    codes: "QR codes and barcodes",
+    effects: "Effects",
+    frames: "Frames and shapes",
+    background: "Background"
   },
   de: {
     case: "Groß- und Kleinschreibung",
@@ -418,7 +424,10 @@ export const categoryGroups: Record<Locale, Record<string, string>> = {
     everyday: "Alltag",
     design: "Design-Einheiten",
     random: "Zufall",
-    codes: "QR-Codes und Barcodes"
+    codes: "QR-Codes und Barcodes",
+    effects: "Effekte",
+    frames: "Rahmen und Formen",
+    background: "Hintergrund"
   },
   ar: {
     case: "حالة الأحرف",
@@ -438,7 +447,10 @@ export const categoryGroups: Record<Locale, Record<string, string>> = {
     everyday: "الحياة اليومية",
     design: "وحدات التصميم",
     random: "عشوائي",
-    codes: "رموز QR والباركود"
+    codes: "رموز QR والباركود",
+    effects: "التأثيرات",
+    frames: "الإطارات والأشكال",
+    background: "الخلفية"
   }
 };
 

@@ -678,7 +678,18 @@ const coreTools: ToolDefinition[] = [
   { slug: "metronome", category: "media", icon: "Drum", status: "ready", accept: "", badges: ["new", "clientside"] },
   { slug: "tone-generator", category: "media", icon: "AudioWaveform", status: "ready", accept: "", badges: ["new", "clientside"] },
   { slug: "noise-generator", category: "media", icon: "Waves", status: "ready", accept: "", badges: ["new", "clientside"] },
-  { slug: "qr-scanner", category: "generation", icon: "ScanQrCode", status: "ready", accept: "image/*", badges: ["new", "clientside"], group: "codes" }
+  { slug: "qr-scanner", category: "generation", icon: "ScanQrCode", status: "ready", accept: "image/*", badges: ["new", "clientside"], group: "codes" },
+  { slug: "jpg-to-png", category: "conversion", icon: "Repeat", status: "ready", accept: ".jpg,.jpeg,image/jpeg", multiple: true, badges: ["new", "clientside"] },
+  { slug: "png-to-jpg", category: "conversion", icon: "Repeat", status: "ready", accept: ".png,image/png", multiple: true, badges: ["new", "clientside"] },
+  { slug: "jpg-to-webp", category: "conversion", icon: "Repeat", status: "ready", accept: ".jpg,.jpeg,image/jpeg", multiple: true, badges: ["new", "clientside"] },
+  { slug: "png-to-webp", category: "conversion", icon: "Repeat", status: "ready", accept: ".png,image/png", multiple: true, badges: ["new", "clientside"] },
+  { slug: "webp-to-jpg", category: "conversion", icon: "Repeat", status: "ready", accept: ".webp,image/webp", multiple: true, badges: ["new", "clientside"] },
+  { slug: "webp-to-png", category: "conversion", icon: "Repeat", status: "ready", accept: ".webp,image/webp", multiple: true, badges: ["new", "clientside"] },
+  { slug: "avif-to-jpg", category: "conversion", icon: "Repeat", status: "ready", accept: ".avif,image/avif", multiple: true, badges: ["new", "clientside"] },
+  { slug: "avif-to-png", category: "conversion", icon: "Repeat", status: "ready", accept: ".avif,image/avif", multiple: true, badges: ["new", "clientside"] },
+  { slug: "bmp-to-png", category: "conversion", icon: "Repeat", status: "ready", accept: ".bmp,image/bmp", multiple: true, badges: ["new", "clientside"] },
+  { slug: "gif-to-png", category: "conversion", icon: "Repeat", status: "ready", accept: ".gif,image/gif", multiple: true, badges: ["new", "clientside"] },
+  { slug: "remove-metadata", category: "metadata", icon: "ShieldOff", status: "ready", accept: ".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp", multiple: true, badges: ["new", "clientside"] }
 ];
 
 export const tools: ToolDefinition[] = [...coreTools, ...packTools];

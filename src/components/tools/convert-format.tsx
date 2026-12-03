@@ -14,6 +14,19 @@ type Format = "image/jpeg" | "image/webp" | "image/png" | "image/avif";
 
 type ResultEntry = { blob: Blob; filename: string; meta?: Record<string, string | number> };
 
+const PRESET_TARGETS: Record<string, Format> = {
+  "jpg-to-png": "image/png",
+  "png-to-jpg": "image/jpeg",
+  "jpg-to-webp": "image/webp",
+  "png-to-webp": "image/webp",
+  "webp-to-jpg": "image/jpeg",
+  "webp-to-png": "image/png",
+  "avif-to-jpg": "image/jpeg",
+  "avif-to-png": "image/png",
+  "bmp-to-png": "image/png",
+  "gif-to-png": "image/png"
+};
+
 const FORMATS: Array<{ value: Format; label: string }> = [
   { value: "image/png", label: "PNG" },
   { value: "image/jpeg", label: "JPEG" },
@@ -33,7 +46,7 @@ export default function ConvertFormatTool({
   const ui = content[locale].workbench;
   const opt = i18n.options ?? {};
   const [files, setFiles] = useState<File[]>([]);
-  const [format, setFormat] = useState<Format>("image/webp");
+  const [format, setFormat] = useState<Format>(PRESET_TARGETS[tool.slug] ?? "image/webp");
   const [quality, setQuality] = useState(0.92);
   const [results, setResults] = useState<ResultEntry[]>([]);
   const [busy, setBusy] = useState(false);

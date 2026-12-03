@@ -9340,3 +9340,112 @@ a.ws-tool-card:hover .ws-pv > * {
     animation: none;
   }
 }
+
+.ws-pv-effect {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ws-pv-effect-split {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  clip-path: inset(0 0 0 50%);
+}
+
+.ws-pv-effect-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(16, 24, 40, 0.12);
+}
+
+.ws-pv-effect.is-cutout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  background-color: #ffffff;
+  background-image: conic-gradient(#eceef2 25%, #ffffff 0 50%, #eceef2 0 75%, #ffffff 0);
+  background-size: 14px 14px;
+}
+
+.ws-pv-effect.is-cutout span {
+  flex: 1;
+  height: 100%;
+  background: center / contain no-repeat;
+}
+
+.ws-compare {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background-color: #ffffff;
+  background-image: conic-gradient(#eceef2 25%, #ffffff 0 50%, #eceef2 0 75%, #ffffff 0);
+  background-size: 18px 18px;
+}
+
+.ws-compare img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+.ws-compare.is-busy img {
+  opacity: 0.7;
+}
+
+.ws-compare-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(16, 24, 40, 0.2);
+  pointer-events: none;
+}
+
+.ws-compare-tag {
+  position: absolute;
+  top: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(16, 24, 40, 0.72);
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.ws-compare-tag.is-before {
+  left: 10px;
+}
+
+.ws-compare-tag.is-after {
+  right: 10px;
+}
+
+.ws-compare-range {
+  width: 100%;
+  accent-color: var(--ink);
+}
+
+.ws-strip-results li {
+  grid-template-columns: minmax(120px, 220px) minmax(0, 1fr) auto;
+}
+
+.ws-strip-detail {
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}

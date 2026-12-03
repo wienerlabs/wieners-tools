@@ -52,7 +52,7 @@ export default async function LocaleHome({ params }: PageProps) {
 
   const textRouted = new Set(Object.values(TEXT_ROUTES).flat());
   const dropTools = available
-    .filter((tool) => (tool.accept && tool.accept !== "text/plain") || textRouted.has(tool.slug))
+    .filter((tool) => tool.engine !== "image" && ((tool.accept && tool.accept !== "text/plain") || textRouted.has(tool.slug)))
     .map((tool) => {
       const i18n = getToolI18n(tool.slug, locale);
       return { slug: tool.slug, name: i18n.name, short: i18n.short, accept: tool.accept };
