@@ -11,7 +11,8 @@ export type PackOption =
   | (OptionBase & { type: "text"; value: string; valueTr?: string })
   | (OptionBase & { type: "number"; value: number; min: number; max: number; step?: number })
   | (OptionBase & { type: "date"; value: string })
-  | (OptionBase & { type: "time"; value: string });
+  | (OptionBase & { type: "time"; value: string })
+  | (OptionBase & { type: "color"; value: string });
 
 export type Metric = [string, string | number];
 
@@ -62,4 +63,15 @@ export type TextSpec = {
   showSpaces?: boolean;
   convert?: [string, string];
   file?: string;
+};
+
+export type Pixels = { data: Uint8ClampedArray; width: number; height: number };
+
+export type ImageSpec = {
+  slug: string;
+  icon: string;
+  group: string;
+  options?: PackOption[];
+  alpha?: boolean;
+  apply: (image: Pixels, options: Options, context: RunContext) => Pixels;
 };

@@ -11,6 +11,8 @@ import { calcPackEN, calcPackTR } from "./tools/packs/calc-i18n.ts";
 import { GENERATE_SPECS, barcodeBars } from "./tools/packs/generate.ts";
 import { generatePackEN, generatePackTR } from "./tools/packs/generate-i18n.ts";
 import { barcodeSvg } from "./tools/packs/barcode-svg.ts";
+import { IMAGE_SPECS } from "./tools/packs/image.ts";
+import { imagePackEN, imagePackTR } from "./tools/packs/image-i18n.ts";
 
 const SPECS = [...TEXT_SPECS, ...MARKDOWN_SPECS, ...CALC_SPECS, ...GENERATE_SPECS];
 const BUNDLES = {
@@ -206,4 +208,87 @@ test("generators respect ranges and encode codes correctly", () => {
   assert.throws(() => run("barcode-generator", "12345", { format: "EAN13" }));
   const svg = barcodeSvg(barcodeBars("<A&B>", "CODE128"));
   assert.ok(svg.includes("&lt;A&amp;B&gt;") && !svg.includes("<A&B>"));
+});
+
+function sample(width = 24, height = 16) {
+  const data = new Uint8ClampedArray(width * height * 4);
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      const index = (y * width + x) * 4;
+      data[index] = (x * 11) % 256;
+      data[index + 1] = (y * 17) % 256;
+      data[index + 2] = ((x + y) * 7) % 256;
+      data[index + 3] = 255;
+    }
+  }
+  return { data, width, height };
+}
+
+const image = (slug: string, overrides: Record<string, string | number | boolean> = {}, source = sample()) => {
+  const spec = IMAGE_SPECS.find((item) => item.slug === slug);
+  assert.ok(spec, slug);
+  return spec.apply({ ...source, data: new Uint8ClampedArray(source.data) }, { ...defaultOptions(spec, "en"), ...overrides }, { locale: "en", random: Math.random, label: (key) => key });
+};
+
+test("every image effect runs, keeps a valid buffer and is labelled in both languages", () => {
+  for (const spec of IMAGE_SPECS) {
+    const result = image(spec.slug);
+    assert.equal(result.data.length, result.width * result.height * 4, spec.slug);
+    for (const [locale, bundle] of Object.entries({ en: imagePackEN, tr: imagePackTR })) {
+      const copy = bundle[spec.slug];
+      assert.ok(copy?.name && copy.description, `${locale} ${spec.slug}`);
+      for (const option of spec.options ?? []) assert.ok(copy.options?.[option.id], `${locale} ${spec.slug} ${option.id}`);
+    }
+  }
+});
+
+test("image effects keep their pixel contracts", () => {
+  const source = sample();
+  assert.deepEqual(Array.from(image("invert-image", {}, image("invert-image", {}, source)).data), Array.from(source.data));
+  const gray = image("grayscale-image");
+  for (let index = 0; index < gray.data.length; index += 4) assert.ok(gray.data[index] === gray.data[index + 1] && gray.data[index + 1] === gray.data[index + 2]);
+  assert.ok(Array.from(image("threshold-image").data).every((value) => value === 0 || value === 255));
+  const circle = image("circle-crop");
+  assert.equal(circle.width, circle.height);
+  assert.equal(circle.data[3], 0);
+  assert.equal(circle.data[(Math.floor(circle.height / 2) * circle.width + Math.floor(circle.width / 2)) * 4 + 3], 255);
+  const rounded = image("rounded-corners", { radius: 50 });
+  assert.equal(rounded.data[3], 0);
+  const bordered = image("image-border", { padding: 25 });
+  assert.equal(bordered.width, source.width + 2 * Math.round(source.height * 0.25));
+  const flat = { width: 4, height: 1, data: new Uint8ClampedArray([255, 255, 255, 255, 250, 250, 250, 255, 20, 40, 60, 255, 0, 200, 0, 255]) };
+  const cutout = image("remove-white-background", { tolerance: 5, softness: 1 }, flat);
+  assert.deepEqual([cutout.data[3], cutout.data[7], cutout.data[11]], [0, 0, 255]);
+  const keyed = image("green-screen-remover", {}, flat);
+  assert.equal(keyed.data[15], 0);
+  assert.equal(image("blur-image", { radius: 0 }).data.length, source.data.length);
+});
+
+test("metadata is stripped without touching pixels", async () => {
+  const { stripJpeg, stripPng, stripWebp } = await import("./strip-metadata.ts");
+  const segment = (marker: number, body: number[]) => [0xff, marker, (body.length + 2) >> 8, (body.length + 2) & 255, ...body];
+  const exif = [0x45, 0x78, 0x69, 0x66, 0, 0, 0x4d, 0x4d, 0, 0x2a, 0, 0, 0, 8, 0, 1, 0x01, 0x12, 0, 3, 0, 0, 0, 1, 0, 6, 0, 0, 0, 0, 0, 0];
+  const jpeg = Uint8Array.from([
+    0xff, 0xd8, ...segment(0xe0, [0x4a, 0x46, 0x49, 0x46, 0]), ...segment(0xe1, exif), ...segment(0xfe, [104, 105]),
+    ...segment(0xdb, [0, 1, 2]), 0xff, 0xda, 0, 2, 9, 9, 9, 0xff, 0xd9
+  ]);
+  const cleanJpeg = stripJpeg(jpeg);
+  assert.deepEqual(cleanJpeg.removed.map((item) => item.kind), ["EXIF or XMP", "Comment"]);
+  assert.ok(!Array.from(cleanJpeg.bytes).includes(104));
+  assert.deepEqual(Array.from(cleanJpeg.bytes.slice(-6)), [0xff, 0xda, 0, 2, 9, 9, 9, 0xff, 0xd9].slice(-6));
+  assert.equal(cleanJpeg.bytes[cleanJpeg.bytes.indexOf(0x12) + 8], 6);
+
+  const chunk = (type: string, data: number[]) => [0, 0, 0, data.length, ...Array.from(type, (char) => char.charCodeAt(0)), ...data, 1, 2, 3, 4];
+  const png = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, ...chunk("IHDR", [1, 2]), ...chunk("tEXt", [65, 66]), ...chunk("IDAT", [7]), ...chunk("IEND", [])]);
+  const cleanPng = stripPng(png);
+  assert.deepEqual(cleanPng.removed.map((item) => item.kind), ["tEXt"]);
+  assert.equal(cleanPng.bytes.length, png.length - 14);
+
+  const riff = (type: string, data: number[]) => [...Array.from(type, (char) => char.charCodeAt(0)), data.length, 0, 0, 0, ...data, ...(data.length % 2 ? [0] : [])];
+  const body = [...riff("VP8X", [0x0c, 0, 0, 0, 0, 0, 0, 0, 0, 0]), ...riff("VP8L", [1, 2, 3]), ...riff("EXIF", [9, 9])];
+  const webp = Uint8Array.from([0x52, 0x49, 0x46, 0x46, (body.length + 4) & 255, 0, 0, 0, 0x57, 0x45, 0x42, 0x50, ...body]);
+  const cleanWebp = stripWebp(webp);
+  assert.deepEqual(cleanWebp.removed.map((item) => item.kind), ["EXIF"]);
+  assert.equal(cleanWebp.bytes[20] & 0x0c, 0);
+  assert.equal(cleanWebp.bytes[4] + 8, cleanWebp.bytes.length);
 });

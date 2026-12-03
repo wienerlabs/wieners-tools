@@ -830,6 +830,19 @@ function body(spec: PreviewSpec): ReactNode {
           ))}
         </span>
       );
+    case "effect":
+      return spec.cutout ? (
+        <span className="ws-pv-effect is-cutout">
+          {spec.before ? <span className="ws-pv-effect-before" style={{ backgroundImage: `url(${spec.before})` }} /> : null}
+          <span className="ws-pv-effect-after" style={{ backgroundImage: `url(${spec.src})` }} />
+        </span>
+      ) : (
+        <span className="ws-pv-effect">
+          <Scene />
+          <span className="ws-pv-effect-split" style={{ backgroundImage: `url(${spec.src})` }} />
+          <span className="ws-pv-effect-line" />
+        </span>
+      );
     case "barcode":
       return (
         <span className="ws-pv-barcode">

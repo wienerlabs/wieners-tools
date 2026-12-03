@@ -1,4 +1,4 @@
-import type { Localized, Options, PackOption, TextResult, TextSpec } from "./types";
+import type { Localized, Options, PackOption, TextResult } from "./types";
 
 export function localize(value: Localized, locale: string) {
   return typeof value === "string" ? value : locale === "tr" ? value.tr : value.en;
@@ -8,7 +8,7 @@ export function optionDefault(option: PackOption, locale: string) {
   return locale === "tr" && option.valueTr !== undefined ? option.valueTr : option.value;
 }
 
-export function defaultOptions(spec: TextSpec, locale: string): Options {
+export function defaultOptions(spec: { options?: PackOption[] }, locale: string): Options {
   return Object.fromEntries((spec.options ?? []).map((option) => [option.id, optionDefault(option, locale)]));
 }
 

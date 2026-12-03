@@ -90,6 +90,11 @@ export type SiteContent = {
     preview: string;
     options: string;
     values: string;
+    before: string;
+    after: string;
+    processing: string;
+    imageFormat: string;
+    quality: string;
   };
   browse: {
     eyebrow: string;
@@ -363,7 +368,12 @@ export const content: Record<Locale, SiteContent> = {
       lines: "{count} satır",
       preview: "Önizleme",
       options: "Ayarlar",
-      values: "Değerler"
+      values: "Değerler",
+      before: "Önce",
+      after: "Sonra",
+      processing: "İşleniyor...",
+      imageFormat: "Biçim",
+      quality: "Kalite"
     },
     browse: {
       eyebrow: "Kategori",
@@ -711,7 +721,12 @@ export const content: Record<Locale, SiteContent> = {
       lines: "{count} lines",
       preview: "Preview",
       options: "Options",
-      values: "Values"
+      values: "Values",
+      before: "Before",
+      after: "After",
+      processing: "Processing...",
+      imageFormat: "Format",
+      quality: "Quality"
     },
     browse: {
       eyebrow: "Category",
@@ -1059,7 +1074,12 @@ export const content: Record<Locale, SiteContent> = {
       lines: "{count} Zeilen",
       preview: "Vorschau",
       options: "Optionen",
-      values: "Werte"
+      values: "Werte",
+      before: "Vorher",
+      after: "Nachher",
+      processing: "Wird verarbeitet...",
+      imageFormat: "Format",
+      quality: "Qualität"
     },
     browse: {
       eyebrow: "Kategorie",
@@ -1407,7 +1427,12 @@ export const content: Record<Locale, SiteContent> = {
       lines: "{count} سطرًا",
       preview: "معاينة",
       options: "الخيارات",
-      values: "القيم"
+      values: "القيم",
+      before: "قبل",
+      after: "بعد",
+      processing: "جارٍ المعالجة...",
+      imageFormat: "الصيغة",
+      quality: "الجودة"
     },
     browse: {
       eyebrow: "الفئة",

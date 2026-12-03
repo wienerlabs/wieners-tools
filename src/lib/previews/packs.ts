@@ -38,6 +38,18 @@ function metricRows(result: TextResult, label: (key: string) => string): Array<[
   return [];
 }
 
+const CUTOUT = new Set(["rounded-corners", "circle-crop", "image-border", "remove-white-background", "green-screen-remover"]);
+const WITH_BEFORE = new Set(["remove-white-background", "green-screen-remover"]);
+
+export function imagePreview(slug: string): PreviewSpec {
+  return {
+    kind: "effect",
+    src: `/previews/effects/${slug}.webp`,
+    before: WITH_BEFORE.has(slug) ? `/previews/effects/${slug}-before.webp` : undefined,
+    cutout: CUTOUT.has(slug)
+  };
+}
+
 export async function packPreview(slug: string, locale: Locale): Promise<PreviewSpec | null> {
   const spec = packSpec(slug);
   if (!spec) return null;

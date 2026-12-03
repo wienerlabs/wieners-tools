@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test 'src/lib/*.test.mts'"
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test 'src/lib/*.test.mts'",
+    "previews:effects": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/effect-previews.mts"
   },
   "dependencies": {
     "@ffmpeg/ffmpeg": "^0.12.15",
@@ -64,6 +65,7 @@
     "@types/turndown": "^5.0.6",
     "eslint": "latest",
     "eslint-config-next": "latest",
+    "sharp": "^0.34.5",
     "tailwindcss": "latest",
     "typescript": "latest"
   }

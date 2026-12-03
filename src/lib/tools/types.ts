@@ -35,7 +35,7 @@ export type ToolDefinition = {
   group?: string;
 };
 
-export type EngineId = "text" | "markdown" | "calc" | "generate";
+export type EngineId = "text" | "markdown" | "calc" | "generate" | "image";
 
 export type ToolI18n = {
   name: string;

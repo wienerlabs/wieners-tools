@@ -8,11 +8,13 @@ import { textPackEN, textPackTR } from "../packs/text-i18n";
 import { calcPackEN, calcPackTR } from "../packs/calc-i18n";
 import { generatePackEN, generatePackTR } from "../packs/generate-i18n";
 import { widgetsEN, widgetsTR } from "./widgets";
+import { imagePackEN, imagePackTR } from "../packs/image-i18n";
+import { imageExtrasEN, imageExtrasTR } from "./image-extras";
 
-const english: ToolI18nBundle = { ...toolsEN, ...widgetsEN, ...textPackEN, ...calcPackEN, ...generatePackEN };
+const english: ToolI18nBundle = { ...toolsEN, ...widgetsEN, ...textPackEN, ...calcPackEN, ...generatePackEN, ...imagePackEN, ...imageExtrasEN };
 
 const bundles: Record<Locale, ToolI18nBundle> = {
-  tr: { ...toolsTR, ...widgetsTR, ...textPackTR, ...calcPackTR, ...generatePackTR },
+  tr: { ...toolsTR, ...widgetsTR, ...textPackTR, ...calcPackTR, ...generatePackTR, ...imagePackTR, ...imageExtrasTR },
   en: english,
   de: toolsDE,
   ar: toolsAR

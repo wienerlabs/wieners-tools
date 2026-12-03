@@ -4,6 +4,7 @@ import { TEXT_SPECS } from "./text";
 import { MARKDOWN_SPECS } from "./markdown";
 import { CALC_SPECS } from "./calc";
 import { GENERATE_SPECS } from "./generate";
+import { IMAGE_SPECS } from "./image";
 
 type Pack = { engine: EngineId; category: CategoryId; specs: TextSpec[] };
 
@@ -37,7 +38,7 @@ const entries = PACKS.flatMap((pack) => pack.specs.map((spec) => ({ pack, spec }
 const rank = (slug: string) => (FEATURED.includes(slug) ? FEATURED.indexOf(slug) : FEATURED.length);
 const specs = new Map(entries.map(({ spec }) => [spec.slug, spec]));
 
-export const packTools: ToolDefinition[] = [...entries]
+const specTools: ToolDefinition[] = [...entries]
   .sort((a, b) => rank(a.spec.slug) - rank(b.spec.slug))
   .map(({ pack, spec }) => ({
     slug: spec.slug,
@@ -49,6 +50,19 @@ export const packTools: ToolDefinition[] = [...entries]
     engine: pack.engine,
     group: spec.group
   }));
+
+const imageTools: ToolDefinition[] = IMAGE_SPECS.map((spec) => ({
+  slug: spec.slug,
+  category: "editing",
+  icon: spec.icon,
+  status: "ready",
+  accept: "image/*",
+  badges: ["new", "clientside"],
+  engine: "image",
+  group: spec.group
+}));
+
+export const packTools: ToolDefinition[] = [...specTools, ...imageTools];
 
 export function packSpec(slug: string): TextSpec | undefined {
   return specs.get(slug);
