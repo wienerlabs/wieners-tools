@@ -13,11 +13,29 @@ import { generatePackEN, generatePackTR } from "./tools/packs/generate-i18n.ts";
 import { barcodeSvg } from "./tools/packs/barcode-svg.ts";
 import { IMAGE_SPECS } from "./tools/packs/image.ts";
 import { imagePackEN, imagePackTR } from "./tools/packs/image-i18n.ts";
+import {
+  DEV_SPECS,
+  compareSemver,
+  formatCss,
+  formatHtml,
+  jsonToTypescript,
+  locateJsonError,
+  minifyCss,
+  minifyHtml,
+  minifySql,
+  parseCsv,
+  parseSemver,
+  queryJson,
+  satisfies,
+  validateXml
+} from "./tools/packs/dev.ts";
+import { NET_SPECS, compressIpv6, parseChmod, rangeToCidrs, splitSubnet, symbolicChmod } from "./tools/packs/net.ts";
+import { devPackEN, devPackTR } from "./tools/packs/dev-i18n.ts";
 
-const SPECS = [...TEXT_SPECS, ...MARKDOWN_SPECS, ...CALC_SPECS, ...GENERATE_SPECS];
+const SPECS = [...TEXT_SPECS, ...MARKDOWN_SPECS, ...CALC_SPECS, ...GENERATE_SPECS, ...DEV_SPECS, ...NET_SPECS];
 const BUNDLES = {
-  en: { ...textPackEN, ...calcPackEN, ...generatePackEN },
-  tr: { ...textPackTR, ...calcPackTR, ...generatePackTR }
+  en: { ...textPackEN, ...calcPackEN, ...generatePackEN, ...devPackEN },
+  tr: { ...textPackTR, ...calcPackTR, ...generatePackTR, ...devPackTR }
 };
 
 function run(slug: string, input: string, overrides: Record<string, string | number | boolean> = {}, locale = "en") {
@@ -291,4 +309,104 @@ test("metadata is stripped without touching pixels", async () => {
   assert.deepEqual(cleanWebp.removed.map((item) => item.kind), ["EXIF"]);
   assert.equal(cleanWebp.bytes[20] & 0x0c, 0);
   assert.equal(cleanWebp.bytes[4] + 8, cleanWebp.bytes.length);
+});
+
+test("JSON tools report error positions, query paths and infer types", () => {
+  assert.deepEqual(locateJsonError('{"a": [1, 2,]}'), { offset: 12, message: "Trailing comma before ]" });
+  assert.equal(locateJsonError('{"a": 1}'), null);
+  const doc = { store: { book: [{ title: "A", price: 8 }, { title: "B", price: 12 }] } };
+  assert.deepEqual(queryJson(doc, "$.store.book[*].title"), ["A", "B"]);
+  assert.deepEqual(queryJson(doc, "$..price"), [8, 12]);
+  assert.deepEqual(queryJson(doc, "$.store.book[?(@.price < 10)].title"), ["A"]);
+  assert.deepEqual(queryJson(doc, "$.store.book[-1].title"), ["B"]);
+  const types = jsonToTypescript({ id: 1, tags: ["x"], items: [{ a: 1 }, { a: 2, b: "x" }] }, "User", false);
+  assert.match(types, /export interface User \{\n  id: number;\n  tags: string\[\];\n  items: Item\[\];\n\}/);
+  assert.match(types, /export interface Item \{\n  a: number;\n  b\?: string;\n\}/);
+  const nested = '{"user":{"name":"Ada","tags":["a","b"],"meta":{"ok":true}}}';
+  assert.match(text("json-flatten", nested), /"user\.tags\[1\]": "b"/);
+  assert.deepEqual(JSON.parse(text("json-unflatten", text("json-flatten", nested))), JSON.parse(nested));
+});
+
+test("semver follows the spec precedence and npm ranges", () => {
+  const order = ["1.0.0-alpha", "1.0.0-alpha.1", "1.0.0-alpha.beta", "1.0.0-beta", "1.0.0-beta.2", "1.0.0-beta.11", "1.0.0-rc.1", "1.0.0"];
+  for (let index = 1; index < order.length; index += 1) {
+    assert.ok(compareSemver(parseSemver(order[index - 1]), parseSemver(order[index])) < 0, order[index]);
+  }
+  assert.equal(compareSemver(parseSemver("1.0.0+a"), parseSemver("1.0.0+b")), 0);
+  const cases: Array<[string, string, boolean]> = [
+    ["1.4.2", "^1.2.0", true],
+    ["2.0.0", "^1.2.0", false],
+    ["0.2.5", "^0.2.3", true],
+    ["0.3.0", "^0.2.3", false],
+    ["0.0.4", "^0.0.3", false],
+    ["1.2.9", "~1.2.3", true],
+    ["1.3.0", "~1.2.3", false],
+    ["1.5.0", ">=1.0.0 <2.0.0", true],
+    ["1.9.9", "1.x", true],
+    ["2.3.4", "1.2.3 - 2.3.4", true],
+    ["2.1.0", "^1.0.0 || ^2.0.0", true],
+    ["1.3.0-beta", "^1.2.0", false],
+    ["1.2.0-rc.1", "^1.2.0-beta", true]
+  ];
+  for (const [version, range, expected] of cases) assert.equal(satisfies(parseSemver(version), range), expected, `${version} ${range}`);
+});
+
+test("minifiers and formatters keep strings, quoted comments and meaningful whitespace", () => {
+  assert.equal(
+    minifySql("-- don't touch\nSELECT  *\n  FROM users /* it's */ WHERE name = 'a  -- b' AND x = 5 - -1 AND n = 'it''s'"),
+    "SELECT * FROM users WHERE name='a  -- b' AND x=5 - -1 AND n='it''s'"
+  );
+  assert.equal(
+    minifyCss("/* don't */ .list :first-child { width : calc(100% + 10px) ; background:url(data:image/png;base64,AAA=) }"),
+    ".list :first-child{width:calc(100% + 10px);background:url(data:image/png;base64,AAA=)}"
+  );
+  assert.match(formatCss(".a{background:url(data:image/png;base64,AAA=);color:red}"), /background: url\(data:image\/png;base64,AAA=\);\n  color: red;/);
+  assert.equal(minifyHtml('<ul>\n  <li><b>a</b>\n  <i>b</i></li>\n</ul>\n<input value="a   b">'), '<ul><li><b>a</b> <i>b</i></li></ul><input value="a   b">');
+  assert.equal(formatHtml("<div><p>Hi <b>there</b></p><ul><li>a</li></ul></div>"), "<div>\n  <p>Hi <b>there</b></p>\n  <ul>\n    <li>a</li>\n  </ul>\n</div>");
+  assert.deepEqual(validateXml("<a><b></a>"), { ok: false, line: 1, column: 7, message: "Expected </b> but found </a>" });
+  assert.deepEqual(validateXml('<root><item id="1"/><item id="2"></item></root>'), { ok: true, root: "root", elements: 3, depth: 2 });
+});
+
+test("CSV and JSON become typed, escaped SQL", () => {
+  assert.deepEqual(parseCsv('a,b\n"x, y","He said ""hi"""\n'), [["a", "b"], ["x, y", 'He said "hi"']]);
+  const sql = text("csv-to-sql", "id,name,active\n1,Ada,true\n2,O'Brien,false");
+  assert.match(sql, /CREATE TABLE "users" \(\n  "id" INTEGER,\n  "name" TEXT,\n  "active" BOOLEAN\n\);/);
+  assert.match(sql, /VALUES \(2, 'O''Brien', FALSE\);/);
+  assert.equal(text("sql-in-clause", "1\n2\nAda\nO'Brien\n2"), "IN (1, 2, 'Ada', 'O''Brien')");
+});
+
+test("web and git helpers clean links and build messages", () => {
+  assert.equal(text("url-cleaner", "https://x.com/a?utm_source=t&id=5&fbclid=abc#top"), "https://x.com/a?id=5#top");
+  assert.equal(text("conventional-commit", ""), "feat(auth): add passkey sign in\n\nCloses #42");
+  assert.equal(
+    text("conventional-commit", "Body", { breaking: true, issues: "WT-7, 9" }),
+    "feat(auth)!: add passkey sign in\n\nBody\n\nBREAKING CHANGE: add passkey sign in\nCloses WT-7, #9"
+  );
+  assert.equal(text("git-branch-name", "Fix login redirect on Safari!"), "feature/WT-128-fix-login-redirect-on-safari");
+});
+
+test("network helpers follow RFC 4632 and RFC 5952", () => {
+  assert.deepEqual(rangeToCidrs("192.168.1.10", "192.168.1.70"), [
+    "192.168.1.10/31",
+    "192.168.1.12/30",
+    "192.168.1.16/28",
+    "192.168.1.32/27",
+    "192.168.1.64/30",
+    "192.168.1.68/31",
+    "192.168.1.70/32"
+  ]);
+  assert.deepEqual(rangeToCidrs("0.0.0.0", "255.255.255.255"), ["0.0.0.0/0"]);
+  const { rows, count } = splitSubnet("10.0.0.0/24", 26);
+  assert.equal(count, 4);
+  assert.deepEqual(rows[1], ["10.0.0.64/26", "10.0.0.65", "10.0.0.126", "10.0.0.127", "62"]);
+  assert.equal(compressIpv6([0x2001, 0xdb8, 0, 0, 1, 0, 0, 1]), "2001:db8::1:0:0:1");
+  assert.equal(compressIpv6([0x2001, 0xdb8, 0, 1, 1, 1, 1, 1]), "2001:db8:0:1:1:1:1:1");
+  assert.equal(compressIpv6([0, 0, 0, 0, 0, 0, 0, 1]), "::1");
+  assert.equal(compressIpv6([0, 0, 0, 0, 0, 0, 0, 0]), "::");
+  const v6 = run("ipv6-calculator", "2001:db8:85a3::8a2e:370:7334/64");
+  assert.ok(v6.kind === "stats");
+  assert.deepEqual(Object.fromEntries(v6.metrics).network, "2001:db8:85a3::/64");
+  assert.deepEqual(parseChmod("rwsr-xr-t"), { special: 5, modes: [7, 5, 5] });
+  assert.equal(symbolicChmod(4, [6, 4, 4]), "rwSr--r--");
+  assert.equal(symbolicChmod(0, [7, 5, 5]), "rwxr-xr-x");
 });

@@ -5,6 +5,8 @@ import { MARKDOWN_SPECS } from "./markdown";
 import { CALC_SPECS } from "./calc";
 import { GENERATE_SPECS } from "./generate";
 import { IMAGE_SPECS } from "./image";
+import { DEV_SPECS } from "./dev";
+import { NET_SPECS } from "./net";
 
 type Pack = { engine: EngineId; category: CategoryId; specs: TextSpec[] };
 
@@ -12,7 +14,9 @@ const PACKS: Pack[] = [
   { engine: "text", category: "text", specs: TEXT_SPECS },
   { engine: "markdown", category: "text", specs: MARKDOWN_SPECS },
   { engine: "calc", category: "calculators", specs: CALC_SPECS },
-  { engine: "generate", category: "generation", specs: GENERATE_SPECS }
+  { engine: "generate", category: "generation", specs: GENERATE_SPECS },
+  { engine: "dev", category: "developer", specs: DEV_SPECS },
+  { engine: "dev", category: "network", specs: NET_SPECS }
 ];
 
 const FEATURED = [
