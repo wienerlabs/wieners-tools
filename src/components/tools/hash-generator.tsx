@@ -6,6 +6,7 @@ import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { OptionsPanel, FieldRow, Select } from "@/components/options-panel";
 import { content } from "@/lib/content";
+import { useTextHandoff } from "@/lib/handoff";
 
 type Algo = "MD5" | "SHA-1" | "SHA-256" | "SHA-384" | "SHA-512";
 
@@ -169,6 +170,8 @@ export default function HashGeneratorTool({
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1200);
   };
+
+  useTextHandoff(setText);
 
   return (
     <>

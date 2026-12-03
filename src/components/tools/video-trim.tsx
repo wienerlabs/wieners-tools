@@ -8,6 +8,7 @@ import { OptionsPanel, FieldRow, TextInput } from "@/components/options-panel";
 import { content } from "@/lib/content";
 import { downloadBlob } from "@/lib/tools/utils";
 import { blobFromOutput, fetchFile, getFFmpeg } from "@/lib/ffmpeg";
+import { useFileHandoff } from "@/lib/handoff";
 
 export default function VideoTrimTool({
   locale,
@@ -43,6 +44,8 @@ export default function VideoTrimTool({
       setBusy(false);
     }
   };
+
+  useFileHandoff("video/*", (files) => setFile(files[0]));
 
   return (
     <>

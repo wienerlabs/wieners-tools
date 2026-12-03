@@ -1,16 +1,20 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { Search } from "lucide-react";
+import Link from "next/link";
+import { History, Search, Star, X } from "lucide-react";
 import { normalizeSearch } from "@/lib/search";
+import { clearRecents, useFavorites, useRecents } from "@/lib/user-tools";
 
 type ExplorerCategory = { id: string; name: string; count: number };
-type ExplorerTool = { slug: string; category: string; text: string };
+type ExplorerTool = { slug: string; category: string; text: string; name: string; rank: number };
 
 type ToolExplorerProps = {
+  locale: string;
   categories: ExplorerCategory[];
   tools: ExplorerTool[];
-  labels: { search: string; all: string; empty: string };
+  compactLimit: number;
+  labels: { search: string; all: string; empty: string; favorites: string; recents: string; clearRecents: string };
   children: React.ReactNode;
 };
 
@@ -29,22 +33,63 @@ function readHash() {
   return window.location.hash.slice(1);
 }
 
-export function ToolExplorer({ categories, tools, labels, children }: ToolExplorerProps) {
+function Shelf({
+  icon,
+  title,
+  slugs,
+  names,
+  locale,
+  action
+}: {
+  icon: React.ReactNode;
+  title: string;
+  slugs: string[];
+  names: Map<string, string>;
+  locale: string;
+  action?: React.ReactNode;
+}) {
+  const known = slugs.filter((slug) => names.has(slug));
+  if (known.length === 0) return null;
+  return (
+    <div className="ws-shelf">
+      <p className="ws-shelf-title">
+        {icon}
+        {title}
+      </p>
+      <ul>
+        {known.map((slug) => (
+          <li key={slug}>
+            <Link href={`/${locale}/tools/${slug}/`}>{names.get(slug)}</Link>
+          </li>
+        ))}
+      </ul>
+      {action}
+    </div>
+  );
+}
+
+export function ToolExplorer({ locale, categories, tools, compactLimit, labels, children }: ToolExplorerProps) {
   const [query, setQuery] = useState("");
   const rootRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const hash = useSyncExternalStore(subscribe, readHash, () => "");
   const active = categories.some((category) => category.id === hash) ? hash : "all";
+  const favorites = useFavorites();
+  const recents = useRecents();
+  const names = useMemo(() => new Map(tools.map((tool) => [tool.slug, tool.name])), [tools]);
+  const compact = active === "all" && query.trim() === "";
 
-  const visible = useMemo(() => {
+  const matching = useMemo(() => {
     const terms = normalizeSearch(query).split(/\s+/).filter(Boolean);
-    return new Set(
-      tools
-        .filter((tool) => active === "all" || tool.category === active)
-        .filter((tool) => terms.every((term) => tool.text.includes(term)))
-        .map((tool) => tool.slug)
-    );
+    return tools
+      .filter((tool) => active === "all" || tool.category === active)
+      .filter((tool) => terms.every((term) => tool.text.includes(term)));
   }, [tools, query, active]);
+
+  const visible = useMemo(
+    () => new Set(matching.filter((tool) => !compact || tool.rank < compactLimit).map((tool) => tool.slug)),
+    [matching, compact, compactLimit]
+  );
 
   useEffect(() => {
     const list = listRef.current;
@@ -75,7 +120,29 @@ export function ToolExplorer({ categories, tools, labels, children }: ToolExplor
   };
 
   return (
-    <div ref={rootRef} id="tools" className="ws-explorer">
+    <div ref={rootRef} id="tools" className="ws-explorer" data-compact={compact ? "true" : "false"}>
+      <div className="ws-shelves">
+        <Shelf
+          icon={<Star size={14} strokeWidth={1.8} aria-hidden="true" />}
+          title={labels.favorites}
+          slugs={favorites}
+          names={names}
+          locale={locale}
+        />
+        <Shelf
+          icon={<History size={14} strokeWidth={1.8} aria-hidden="true" />}
+          title={labels.recents}
+          slugs={recents.slice(0, 8)}
+          names={names}
+          locale={locale}
+          action={
+            <button type="button" className="ws-shelf-clear" onClick={clearRecents} aria-label={labels.clearRecents} title={labels.clearRecents}>
+              <X size={13} aria-hidden="true" />
+            </button>
+          }
+        />
+      </div>
+
       <div className="ws-explorer-bar">
         <label className="ws-search">
           <Search size={18} strokeWidth={1.6} aria-hidden="true" />
@@ -89,7 +156,7 @@ export function ToolExplorer({ categories, tools, labels, children }: ToolExplor
             spellCheck={false}
           />
           <span className="ws-search-count" aria-live="polite">
-            {visible.size}/{tools.length}
+            {matching.length}/{tools.length}
           </span>
         </label>
 
@@ -117,7 +184,7 @@ export function ToolExplorer({ categories, tools, labels, children }: ToolExplor
         {children}
       </div>
 
-      {visible.size === 0 ? <p className="ws-explorer-empty">{labels.empty}</p> : null}
+      {matching.length === 0 ? <p className="ws-explorer-empty">{labels.empty}</p> : null}
     </div>
   );
 }

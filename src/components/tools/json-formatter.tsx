@@ -7,6 +7,7 @@ import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { OptionsPanel, FieldRow, NumberInput, Select, Toggle } from "@/components/options-panel";
 import { content } from "@/lib/content";
 import { downloadBlob } from "@/lib/tools/utils";
+import { useTextHandoff } from "@/lib/handoff";
 
 type Action = "format" | "minify";
 
@@ -63,6 +64,8 @@ export default function JsonFormatterTool({
     if (!result.ok) return;
     downloadBlob(new Blob([result.output], { type: "application/json" }), "data.json");
   };
+
+  useTextHandoff(setSrc);
 
   return (
     <>

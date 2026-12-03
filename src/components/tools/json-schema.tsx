@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
+import { useTextHandoff } from "@/lib/handoff";
 
 const SAMPLE = `{
   "id": 42,
@@ -108,6 +109,8 @@ export default function JsonSchemaTool({}: {
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1200);
   };
+
+  useTextHandoff(setSrc);
 
   return (
     <div className="ws-text-io">

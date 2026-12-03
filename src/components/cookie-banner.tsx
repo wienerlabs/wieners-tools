@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { legalContent } from "@/lib/legal";
+import { clearRecents } from "@/lib/user-tools";
 
 const STORAGE_KEY = "wieners_tools_cookie_choice_v1";
 
@@ -19,6 +20,7 @@ export function CookieBanner({ locale }: { locale: Locale }) {
 
   function saveChoice(value: "accepted" | "necessary") {
     window.localStorage.setItem(STORAGE_KEY, value);
+    if (value === "necessary") clearRecents();
     setVisible(false);
   }
 

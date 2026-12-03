@@ -7,6 +7,7 @@ import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { content } from "@/lib/content";
 import { downloadBlob } from "@/lib/tools/utils";
 import { blobFromOutput, fetchFile, getFFmpeg } from "@/lib/ffmpeg";
+import { useFileHandoff } from "@/lib/handoff";
 
 export default function MuteVideoTool({
   locale
@@ -38,6 +39,8 @@ export default function MuteVideoTool({
       setBusy(false);
     }
   };
+
+  useFileHandoff("video/*", (files) => setFile(files[0]));
 
   return (
     <>

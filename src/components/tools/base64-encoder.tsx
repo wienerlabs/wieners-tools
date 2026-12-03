@@ -6,6 +6,7 @@ import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { OptionsPanel, FieldRow, Select, Toggle } from "@/components/options-panel";
 import { content } from "@/lib/content";
+import { useTextHandoff } from "@/lib/handoff";
 
 type Mode = "encode" | "decode";
 
@@ -76,6 +77,11 @@ export default function Base64EncoderTool({
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1200);
   };
+
+  useTextHandoff((text) => {
+    setText(text);
+    setMode(/^[A-Za-z0-9+/_-]+={0,2}$/.test(text.trim()) && text.trim().length % 4 === 0 ? "decode" : "encode");
+  });
 
   return (
     <>

@@ -6,6 +6,7 @@ import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { content } from "@/lib/content";
 import { downloadBlob } from "@/lib/tools/utils";
+import { useFileHandoff } from "@/lib/handoff";
 
 type Item = { id: string; file: File; pages: number | null };
 
@@ -21,7 +22,7 @@ export default function PdfMergeTool({
   const [items, setItems] = useState<Item[]>([]);
   const [busy, setBusy] = useState(false);
 
-  const addFiles = async (list: FileList | null) => {
+  const addFiles = async (list: FileList | File[] | null) => {
     if (!list) return;
     const next: Item[] = [];
     const { PDFDocument } = await import("pdf-lib");
@@ -75,6 +76,8 @@ export default function PdfMergeTool({
       setBusy(false);
     }
   };
+
+  useFileHandoff(".pdf,application/pdf", (files) => void addFiles(files));
 
   return (
     <>

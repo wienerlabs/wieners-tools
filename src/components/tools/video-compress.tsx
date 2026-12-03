@@ -8,6 +8,7 @@ import { OptionsPanel, FieldRow, NumberInput, Select } from "@/components/option
 import { content } from "@/lib/content";
 import { downloadBlob } from "@/lib/tools/utils";
 import { blobFromOutput, fetchFile, getFFmpeg } from "@/lib/ffmpeg";
+import { useFileHandoff } from "@/lib/handoff";
 
 type Preset = "ultrafast" | "fast" | "medium" | "slow";
 
@@ -58,6 +59,8 @@ export default function VideoCompressTool({
       setBusy(false);
     }
   };
+
+  useFileHandoff("video/*", (files) => setFile(files[0]));
 
   return (
     <>

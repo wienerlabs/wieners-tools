@@ -7,6 +7,7 @@ import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { OptionsPanel, FieldRow, NumberInput, Select } from "@/components/options-panel";
 import { content } from "@/lib/content";
 import { downloadBlob } from "@/lib/tools/utils";
+import { useFileHandoff } from "@/lib/handoff";
 
 type Aspect = "1:1" | "4:5" | "16:9" | "9:16" | "3:2";
 
@@ -166,6 +167,8 @@ export default function SmartCropTool({
       if (blob) downloadBlob(blob, file.name.replace(/\.[^.]+$/, "") + "-crop.png");
     }, "image/png");
   };
+
+  useFileHandoff("image/*", (files) => setFile(files[0]));
 
   return (
     <>

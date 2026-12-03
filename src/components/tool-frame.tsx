@@ -3,6 +3,7 @@ import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { content } from "@/lib/content";
 import { localizedCategory } from "@/lib/tools/categories";
+import { ToolActions } from "@/components/tool-actions";
 
 type ToolFrameProps = {
   locale: Locale;
@@ -23,7 +24,10 @@ export function ToolFrame({ locale, tool, i18n, children }: ToolFrameProps) {
           <span aria-hidden="true">/</span>
           <a href={`/${locale}/#${tool.category}`}>{category.name}</a>
         </nav>
-        <h1 className="ws-tool-title">{i18n.name}</h1>
+        <div className="ws-tool-title-row">
+          <h1 className="ws-tool-title">{i18n.name}</h1>
+          <ToolActions slug={tool.slug} labels={{ add: ui.launcher.addFavorite, remove: ui.launcher.removeFavorite }} />
+        </div>
         <p className="ws-tool-description">{i18n.description}</p>
         <p className="ws-tool-privacy">
           <Shield size={14} aria-hidden="true" /> {ui.workbench.privacyNote}

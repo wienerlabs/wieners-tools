@@ -5,6 +5,7 @@ import { Check, Copy } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { OptionsPanel, FieldRow, Select, Toggle, TextInput } from "@/components/options-panel";
+import { useTextHandoff } from "@/lib/handoff";
 
 type Direction = "csv-to-json" | "json-to-csv";
 
@@ -119,6 +120,11 @@ export default function CsvJsonTool({
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1200);
   };
+
+  useTextHandoff((text) => {
+    setSrc(text);
+    setDir(/^\s*[[{]/.test(text) ? "json-to-csv" : "csv-to-json");
+  });
 
   return (
     <>

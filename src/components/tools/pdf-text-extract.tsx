@@ -6,6 +6,7 @@ import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { content } from "@/lib/content";
 import { downloadBlob } from "@/lib/tools/utils";
+import { useFileHandoff } from "@/lib/handoff";
 
 type TextItem = { str: string; transform?: number[] };
 
@@ -75,6 +76,8 @@ export default function PdfTextExtractTool({
     if (!text || !file) return;
     downloadBlob(new Blob([text], { type: "text/plain" }), file.name.replace(/\.pdf$/i, ".txt"));
   };
+
+  useFileHandoff(".pdf,application/pdf", (files) => void onFile(files[0]));
 
   return (
     <>

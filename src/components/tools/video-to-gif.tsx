@@ -8,6 +8,7 @@ import { OptionsPanel, FieldRow, NumberInput, TextInput } from "@/components/opt
 import { content } from "@/lib/content";
 import { downloadBlob } from "@/lib/tools/utils";
 import { blobFromOutput, fetchFile, getFFmpeg } from "@/lib/ffmpeg";
+import { useFileHandoff } from "@/lib/handoff";
 
 export default function VideoToGifTool({
   locale,
@@ -56,6 +57,8 @@ export default function VideoToGifTool({
       setBusy(false);
     }
   };
+
+  useFileHandoff("video/*", (files) => setFile(files[0]));
 
   return (
     <>

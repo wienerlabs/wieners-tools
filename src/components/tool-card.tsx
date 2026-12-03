@@ -5,6 +5,8 @@ import type { ToolDefinition } from "@/lib/tools/types";
 import type { ToolI18n } from "@/lib/tools/types";
 import type { Locale } from "@/lib/i18n";
 import { content } from "@/lib/content";
+import { getPreview } from "@/lib/previews";
+import { ToolPreview } from "@/components/tool-preview";
 
 type ToolCardProps = {
   locale: Locale;
@@ -17,8 +19,9 @@ const SHOWN_BADGES = ["ai", "new", "beta"] as const;
 
 const ICONS = Icons as unknown as Record<string, ComponentType<{ size?: number; strokeWidth?: number }>>;
 
-export function ToolCard({ locale, tool, i18n }: ToolCardProps) {
+export async function ToolCard({ locale, tool, i18n }: ToolCardProps) {
   const ui = content[locale].toolsSection;
+  const preview = await getPreview(tool, locale);
 
   const labels = {
     ai: ui.badgeAi,
@@ -31,10 +34,15 @@ export function ToolCard({ locale, tool, i18n }: ToolCardProps) {
 
   return (
     <Link href={`/${locale}/tools/${tool.slug}/`} className="ws-tool-card">
-      <div className="ws-tool-card-head">
-        <span className="ws-tool-icon" aria-hidden="true">
-          {createElement(ICONS[tool.icon] ?? ICONS[FALLBACK_ICON], { size: 18, strokeWidth: 1.6 })}
-        </span>
+      {preview ? <ToolPreview spec={preview} /> : null}
+      <div className="ws-tool-card-body">
+        <div className="ws-tool-card-title">
+          <span className="ws-tool-icon" aria-hidden="true">
+            {createElement(ICONS[tool.icon] ?? ICONS[FALLBACK_ICON], { size: 16, strokeWidth: 1.7 })}
+          </span>
+          <h3 className="ws-tool-name">{i18n.name}</h3>
+        </div>
+        <p className="ws-tool-short">{i18n.short}</p>
         {tags.length > 0 ? (
           <span className="ws-tool-tags">
             {tags.map((tag) => (
@@ -45,8 +53,6 @@ export function ToolCard({ locale, tool, i18n }: ToolCardProps) {
           </span>
         ) : null}
       </div>
-      <h3 className="ws-tool-name">{i18n.name}</h3>
-      <p className="ws-tool-short">{i18n.short}</p>
     </Link>
   );
 }

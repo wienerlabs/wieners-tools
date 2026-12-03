@@ -7,6 +7,7 @@ import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { OptionsPanel, FieldRow, TextInput, TextArea } from "@/components/options-panel";
 import { content } from "@/lib/content";
 import { downloadBlob } from "@/lib/tools/utils";
+import { useFileHandoff } from "@/lib/handoff";
 
 type Meta = {
   title: string;
@@ -72,6 +73,8 @@ export default function PdfMetadataTool({
   };
 
   const set = <K extends keyof Meta>(key: K) => (value: string) => setMeta((prev) => ({ ...prev, [key]: value }));
+
+  useFileHandoff(".pdf,application/pdf", (files) => void onFile(files[0]));
 
   return (
     <>

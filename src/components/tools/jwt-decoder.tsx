@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
+import { useTextHandoff } from "@/lib/handoff";
 
 function b64UrlDecode(input: string): string {
   const normalized = input.replace(/-/g, "+").replace(/_/g, "/");
@@ -57,6 +58,8 @@ export default function JwtDecoderTool({}: {
     setCopied(id);
     window.setTimeout(() => setCopied(null), 1200);
   };
+
+  useTextHandoff(setToken);
 
   return (
     <div className="ws-jwt">

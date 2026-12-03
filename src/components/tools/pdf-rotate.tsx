@@ -8,6 +8,7 @@ import { OptionsPanel, FieldRow, Select, TextInput } from "@/components/options-
 import { content } from "@/lib/content";
 import { downloadBlob } from "@/lib/tools/utils";
 import { parsePages } from "@/lib/pdf-tools";
+import { useFileHandoff } from "@/lib/handoff";
 
 type Angle = "90" | "180" | "270";
 
@@ -61,6 +62,8 @@ export default function PdfRotateTool({
       setBusy(false);
     }
   };
+
+  useFileHandoff(".pdf,application/pdf", (files) => void onFile(files[0]));
 
   return (
     <>

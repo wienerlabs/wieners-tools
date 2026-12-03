@@ -1,22 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SeoJsonLd } from "@/components/seo-json-ld";
 import { SiteShell } from "@/components/site-shell";
 import { ToolCard } from "@/components/tool-card";
 import { ToolExplorer } from "@/components/tool-explorer";
+import { UniversalDrop } from "@/components/universal-drop";
 import { content } from "@/lib/content";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { totalLibraryCount } from "@/lib/library";
 import { CATALOG_ORDER, catalogResourceCount } from "@/lib/catalogs";
 import { totalGlossaryTerms } from "@/lib/glossary";
 import { totalFontCount } from "@/lib/fonts";
-import { normalizeSearch } from "@/lib/search";
 import { buildPageMetadata, organizationSchema, webApplicationSchema, websiteSchema } from "@/lib/site";
 import { categoryOrder, localizedCategory } from "@/lib/tools/categories";
 import { tools } from "@/lib/tools/registry";
 import { getToolI18n } from "@/lib/tools/i18n";
+import { toolSearchText } from "@/lib/tools/search-index";
+
+const COMPACT_LIMIT = 8;
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -44,11 +47,22 @@ export default async function LocaleHome({ params }: PageProps) {
   const page = content[locale];
   const available = tools.filter((tool) => tool.status !== "soon");
 
-  const index = available.map((tool) => {
-    const local = getToolI18n(tool.slug, locale);
-    const english = getToolI18n(tool.slug, "en");
-    const text = [local.name, local.short, local.description, ...local.keywords, english.name, ...english.keywords, tool.slug.replace(/-/g, " ")].join(" ");
-    return { slug: tool.slug, category: tool.category, text: normalizeSearch(text) };
+  const ranks = new Map<string, number>();
+  for (const id of categoryOrder) {
+    available.filter((tool) => tool.category === id).forEach((tool, position) => ranks.set(tool.slug, position));
+  }
+
+  const index = available.map((tool) => ({
+    slug: tool.slug,
+    category: tool.category,
+    name: getToolI18n(tool.slug, locale).name,
+    rank: ranks.get(tool.slug) ?? 0,
+    text: toolSearchText(tool.slug, locale)
+  }));
+
+  const dropTools = available.map((tool) => {
+    const i18n = getToolI18n(tool.slug, locale);
+    return { slug: tool.slug, name: i18n.name, short: i18n.short, accept: tool.accept };
   });
 
   const categories = categoryOrder.map((id) => ({
@@ -78,18 +92,52 @@ export default async function LocaleHome({ params }: PageProps) {
           <p className="ws-lead">{page.hero.subtitle}</p>
         </section>
 
+        <UniversalDrop
+          locale={locale}
+          tools={dropTools}
+          labels={{
+            title: page.launcher.dropTitle,
+            text: page.launcher.dropText,
+            choose: page.launcher.dropChoose,
+            paste: page.launcher.dropPaste,
+            privacy: page.launcher.dropPrivacy,
+            found: page.launcher.dropFound,
+            textFound: page.launcher.dropTextFound,
+            none: page.launcher.dropNone,
+            clear: page.launcher.dropClear,
+            pasteFailed: page.launcher.dropPasteFailed,
+            kinds: page.launcher.kinds
+          }}
+        />
+
         <ToolExplorer
+          locale={locale}
           categories={categories}
           tools={index}
-          labels={{ search: page.toolsSection.searchPlaceholder, all: page.toolsSection.all, empty: page.toolsSection.empty }}
+          compactLimit={COMPACT_LIMIT}
+          labels={{
+            search: page.toolsSection.searchPlaceholder,
+            all: page.toolsSection.all,
+            empty: page.toolsSection.empty,
+            favorites: page.launcher.favorites,
+            recents: page.launcher.recents,
+            clearRecents: page.launcher.clearRecents
+          }}
         >
           {categoryOrder.map((id) => {
             const category = localizedCategory(locale, id);
+            const count = available.filter((tool) => tool.category === id).length;
             return (
               <section key={id} id={id} className="ws-category" data-category={id}>
                 <header className="ws-category-head">
                   <h2>{category.name}</h2>
                   <p>{category.description}</p>
+                  {count > COMPACT_LIMIT ? (
+                    <a href={`#${id}`} className="ws-category-more">
+                      {page.launcher.seeAll.replace("{count}", String(count))}
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </a>
+                  ) : null}
                 </header>
                 <ul className="ws-card-grid">
                   {available

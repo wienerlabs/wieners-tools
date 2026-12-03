@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { PALETTE_EVENT } from "@/components/command-palette";
 import type { NavGroup, NavLink } from "@/lib/nav";
 
 type LanguageOption = { code: string; label: string; name: string };
@@ -17,6 +18,7 @@ type SiteNavProps = {
   groups: NavGroup[];
   menuLabel: string;
   closeLabel: string;
+  searchLabel: string;
   language: LanguageOption;
   languages: LanguageOption[];
 };
@@ -49,7 +51,7 @@ function MenuLink({ link, onNavigate }: { link: NavLink; onNavigate: () => void 
   );
 }
 
-export function SiteNav({ homeHref, brand, primary, groups, menuLabel, closeLabel, language, languages }: SiteNavProps) {
+export function SiteNav({ homeHref, brand, primary, groups, menuLabel, closeLabel, searchLabel, language, languages }: SiteNavProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -94,6 +96,21 @@ export function SiteNav({ homeHref, brand, primary, groups, menuLabel, closeLabe
             </Link>
           ))}
         </nav>
+
+        <button
+          type="button"
+          className="ws-nav-search"
+          onClick={() => {
+            close();
+            window.dispatchEvent(new Event(PALETTE_EVENT));
+          }}
+          aria-label={searchLabel}
+          aria-keyshortcuts="Meta+K Control+K"
+        >
+          <Search size={16} strokeWidth={1.8} aria-hidden="true" />
+          <span className="ws-nav-search-label">{searchLabel}</span>
+          <kbd aria-hidden="true">⌘K</kbd>
+        </button>
 
         <button
           ref={toggleRef}

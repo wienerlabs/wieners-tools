@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { FileUp, FilePlus2, Trash2 } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { content } from "@/lib/content";
+import { useFileHandoff } from "@/lib/handoff";
 
 type DropzoneProps = {
   locale: Locale;
@@ -51,6 +52,8 @@ export function Dropzone({
     },
     [files, multiple, maxSizeMB, onChange]
   );
+
+  useFileHandoff(accept, filterAndAccept);
 
   const handleDrop = (event: React.DragEvent) => {
     event.preventDefault();
