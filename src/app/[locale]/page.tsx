@@ -17,7 +17,7 @@ import { buildPageMetadata, organizationSchema, webApplicationSchema, websiteSch
 import { categoryOrder, localizedCategory } from "@/lib/tools/categories";
 import { tools } from "@/lib/tools/registry";
 import { getToolI18n } from "@/lib/tools/i18n";
-import { toolSearchText } from "@/lib/tools/search-index";
+import { TEXT_ROUTES } from "@/lib/detect";
 
 const COMPACT_LIMIT = 8;
 
@@ -47,23 +47,16 @@ export default async function LocaleHome({ params }: PageProps) {
   const page = content[locale];
   const available = tools.filter((tool) => tool.status !== "soon");
 
-  const ranks = new Map<string, number>();
-  for (const id of categoryOrder) {
-    available.filter((tool) => tool.category === id).forEach((tool, position) => ranks.set(tool.slug, position));
-  }
+  const featured = new Map(categoryOrder.map((id) => [id, available.filter((tool) => tool.category === id).slice(0, COMPACT_LIMIT)]));
+  const shown = categoryOrder.flatMap((id) => (featured.get(id) ?? []).map((tool) => tool.slug));
 
-  const index = available.map((tool) => ({
-    slug: tool.slug,
-    category: tool.category,
-    name: getToolI18n(tool.slug, locale).name,
-    rank: ranks.get(tool.slug) ?? 0,
-    text: toolSearchText(tool.slug, locale)
-  }));
-
-  const dropTools = available.map((tool) => {
-    const i18n = getToolI18n(tool.slug, locale);
-    return { slug: tool.slug, name: i18n.name, short: i18n.short, accept: tool.accept };
-  });
+  const textRouted = new Set(Object.values(TEXT_ROUTES).flat());
+  const dropTools = available
+    .filter((tool) => (tool.accept && tool.accept !== "text/plain") || textRouted.has(tool.slug))
+    .map((tool) => {
+      const i18n = getToolI18n(tool.slug, locale);
+      return { slug: tool.slug, name: i18n.name, short: i18n.short, accept: tool.accept };
+    });
 
   const categories = categoryOrder.map((id) => ({
     id,
@@ -113,40 +106,43 @@ export default async function LocaleHome({ params }: PageProps) {
         <ToolExplorer
           locale={locale}
           categories={categories}
-          tools={index}
-          compactLimit={COMPACT_LIMIT}
+          active="all"
+          total={available.length}
+          shown={shown}
           labels={{
             search: page.toolsSection.searchPlaceholder,
             all: page.toolsSection.all,
             empty: page.toolsSection.empty,
             favorites: page.launcher.favorites,
             recents: page.launcher.recents,
-            clearRecents: page.launcher.clearRecents
+            clearRecents: page.launcher.clearRecents,
+            moreMatches: page.browse.moreMatches,
+            categories: page.toolsSection.eyebrow
           }}
         >
           {categoryOrder.map((id) => {
             const category = localizedCategory(locale, id);
             const count = available.filter((tool) => tool.category === id).length;
             return (
-              <section key={id} id={id} className="ws-category" data-category={id}>
+              <section key={id} id={id} className="ws-category" data-section>
                 <header className="ws-category-head">
-                  <h2>{category.name}</h2>
+                  <h2>
+                    <Link href={`/${locale}/category/${id}/`}>{category.name}</Link>
+                  </h2>
                   <p>{category.description}</p>
                   {count > COMPACT_LIMIT ? (
-                    <a href={`#${id}`} className="ws-category-more">
+                    <Link href={`/${locale}/category/${id}/`} className="ws-category-more">
                       {page.launcher.seeAll.replace("{count}", String(count))}
                       <ArrowRight size={14} aria-hidden="true" />
-                    </a>
+                    </Link>
                   ) : null}
                 </header>
                 <ul className="ws-card-grid">
-                  {available
-                    .filter((tool) => tool.category === id)
-                    .map((tool) => (
-                      <li key={tool.slug} data-slug={tool.slug}>
-                        <ToolCard locale={locale} tool={tool} i18n={getToolI18n(tool.slug, locale)} />
-                      </li>
-                    ))}
+                  {(featured.get(id) ?? []).map((tool) => (
+                    <li key={tool.slug} data-slug={tool.slug}>
+                      <ToolCard locale={locale} tool={tool} i18n={getToolI18n(tool.slug, locale)} />
+                    </li>
+                  ))}
                 </ul>
               </section>
             );

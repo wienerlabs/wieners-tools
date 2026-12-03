@@ -49,6 +49,7 @@ export default async function ToolPage({ params }: PageProps) {
 
   const breadcrumbs = breadcrumbSchema([
     { name: page.toolsSection.eyebrow, url: absoluteUrl(`/${locale}/`) },
+    { name: localizedCategory(locale, tool.category).name, url: absoluteUrl(`/${locale}/category/${tool.category}/`) },
     { name: i18n.name, url: absoluteUrl(`/${locale}/tools/${slug}/`) }
   ]);
 

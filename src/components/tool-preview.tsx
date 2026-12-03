@@ -830,6 +830,16 @@ function body(spec: PreviewSpec): ReactNode {
           ))}
         </span>
       );
+    case "doc":
+      return (
+        <span className="ws-pv-doc" dir="auto">
+          {spec.blocks.map((block, index) => (
+            <span key={index} className={`is-${block.tag}`}>
+              {block.text}
+            </span>
+          ))}
+        </span>
+      );
     case "kv":
       return (
         <dl className="ws-pv-kv" dir="ltr">

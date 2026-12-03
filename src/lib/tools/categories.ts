@@ -9,6 +9,7 @@ export const categoryOrder: CategoryId[] = [
   "generation",
   "metadata",
   "pdf",
+  "text",
   "media",
   "design",
   "developer",
@@ -82,6 +83,11 @@ const tr: CategoryBundle = {
     name: "Ağ & Sysadmin",
     short: "IP, DNS, cron",
     description: "IP/CIDR hesaplayıcı, DoH üzerinden DNS lookup, cron expression builder, Unix timestamp dönüştürücü."
+  },
+  text: {
+    name: "Metin",
+    short: "Sayma, temizleme, dönüştürme",
+    description: "Kelime sayın, metni temizleyin, satırları sıralayın, büyük küçük harfi ve kodlamayı değiştirin, süslü yazı üretin, Markdown düzenleyin."
   }
 };
 
@@ -150,6 +156,11 @@ const en: CategoryBundle = {
     name: "Network & Sysadmin",
     short: "IP, DNS, cron",
     description: "IP/CIDR calculator, DNS lookup over DoH, cron expression builder, Unix timestamp converter."
+  },
+  text: {
+    name: "Text",
+    short: "Count, clean, convert",
+    description: "Count words, clean and sort text, change case and encodings, generate fancy text and edit Markdown, all in your browser."
   }
 };
 
@@ -218,6 +229,11 @@ const de: CategoryBundle = {
     name: "Netzwerk & Sysadmin",
     short: "IP, DNS, Cron",
     description: "IP/CIDR-Rechner, DNS-Lookup via DoH, Cron-Builder, Unix-Timestamp-Konverter."
+  },
+  text: {
+    name: "Text",
+    short: "Zählen, bereinigen, umwandeln",
+    description: "Wörter zählen, Text bereinigen und sortieren, Schreibweise und Kodierung ändern, Unicode-Schriften erzeugen und Markdown bearbeiten, alles im Browser."
   }
 };
 
@@ -286,10 +302,61 @@ const ar: CategoryBundle = {
     name: "الشبكة والإدارة",
     short: "IP، DNS، cron",
     description: "حاسبة IP/CIDR، بحث DNS عبر DoH، باني cron، محوّل Unix timestamp."
+  },
+  text: {
+    name: "النصوص",
+    short: "عدّ وتنظيف وتحويل",
+    description: "عدّ الكلمات، تنظيف النص وترتيبه، تغيير حالة الأحرف والترميز، إنشاء نص مزخرف وتحرير Markdown، كل ذلك في متصفحك."
   }
 };
 
 export const categoryContent: Record<Locale, CategoryBundle> = { tr, en, de, ar };
+
+export const groupOrder = ["count", "clean", "lines", "case", "extract", "fancy", "encode", "markdown"];
+
+export const categoryGroups: Record<Locale, Record<string, string>> = {
+  tr: {
+    case: "Büyük küçük harf",
+    lines: "Satırlar",
+    clean: "Temizleme",
+    extract: "Ayıklama",
+    count: "Sayma ve analiz",
+    fancy: "Süslü yazı",
+    encode: "Kodlama ve çözme",
+    markdown: "Markdown"
+  },
+  en: {
+    case: "Letter case",
+    lines: "Lines",
+    clean: "Cleanup",
+    extract: "Extract",
+    count: "Count and analyze",
+    fancy: "Fancy text",
+    encode: "Encode and decode",
+    markdown: "Markdown"
+  },
+  de: {
+    case: "Groß- und Kleinschreibung",
+    lines: "Zeilen",
+    clean: "Bereinigen",
+    extract: "Extrahieren",
+    count: "Zählen und analysieren",
+    fancy: "Unicode-Schriften",
+    encode: "Kodieren und dekodieren",
+    markdown: "Markdown"
+  },
+  ar: {
+    case: "حالة الأحرف",
+    lines: "الأسطر",
+    clean: "التنظيف",
+    extract: "الاستخراج",
+    count: "العدّ والتحليل",
+    fancy: "نص مزخرف",
+    encode: "الترميز وفك الترميز",
+    markdown: "Markdown"
+  }
+};
+
 
 export function localizedCategory(locale: Locale, id: CategoryId): CategoryI18n {
   return categoryContent[locale][id];

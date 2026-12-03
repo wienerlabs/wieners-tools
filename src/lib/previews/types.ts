@@ -75,6 +75,7 @@ export type PreviewSpec =
   | { kind: "kv"; title?: string; rows: Array<[string, string]> }
   | { kind: "ascii"; lines: string[] }
   | { kind: "color"; hex: string; rows: Array<[string, string]> }
-  | { kind: "routes"; items: Array<[string, string]> };
+  | { kind: "routes"; items: Array<[string, string]> }
+  | { kind: "doc"; blocks: Array<{ tag: "h" | "p" | "li" | "quote" | "code"; text: string }> };
 
 export type PreviewKind = PreviewSpec["kind"];
