@@ -33,6 +33,14 @@ function isJson(text: string) {
   }
 }
 
+const CRON_NAMES = "JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC|SUN|MON|TUE|WED|THU|FRI|SAT";
+const CRON_FIELD = new RegExp(`^(?:[\\d*/,?LW#-]+|(?:${CRON_NAMES})(?:[-,/](?:${CRON_NAMES}|\\d+))*)$`, "i");
+
+function isCron(text: string) {
+  const fields = text.split(/\s+/);
+  return fields.length === 5 && fields.every((field) => CRON_FIELD.test(field));
+}
+
 function isCsv(lines: string[]) {
   if (lines.length < 2) return false;
   const width = lines[0].split(",").length;
@@ -47,9 +55,11 @@ export function textKind(input: string): DropKind {
   if (/^https?:\/\/\S+$/i.test(text)) return "url";
   if (/^#[0-9a-f]{3}([0-9a-f]{3})?([0-9a-f]{2})?$/i.test(text) || /^(rgba?|hsla?|oklch)\(/i.test(text)) return "color";
   if (/^\d{10}(\d{3})?$/.test(text)) return "timestamp";
-  if (/^(\S+\s+){4}\S+$/.test(text) && /^[\d*/,\-A-Za-z?#LW\s]+$/.test(text)) return "cron";
+  if (isCron(text)) return "cron";
   if (/^(select|insert|update|delete|create|alter|with)\s/i.test(text)) return "sql";
   if (text.length >= 16 && text.length % 4 === 0 && /^[A-Za-z0-9+/]+={0,2}$/.test(text)) return "base64";
+  if (/^<(!doctype|[a-z][\w-]*)(\s[^>]*)?>/i.test(text) && /<\/[a-z][\w-]*\s*>/i.test(text)) return "html";
+  if (/^#{1,6}\s+\S/m.test(text) || /\[[^\]\n]+\]\([^)\s]+\)/.test(text) || /\*\*[^*\n]+\*\*/.test(text)) return "markdown";
   const lines = text.split(/\r?\n/).filter((line) => line.trim() !== "");
   if (isCsv(lines)) return "csv";
   if (lines.length >= 2 && lines.every((line) => /^\s*(-\s|[\w"'-]+:(\s|$))/.test(line))) return "yaml";
@@ -68,5 +78,18 @@ export const TEXT_ROUTES: Partial<Record<DropKind, string[]>> = {
   color: ["color-converter", "contrast-checker"],
   curl: ["curl-converter"],
   timestamp: ["timestamp"],
-  text: ["case-converter", "slug-generator", "hash-generator", "token-counter", "base64-encoder", "diff-viewer"]
+  html: ["strip-html-tags", "html-to-markdown", "html-entities", "html-decode"],
+  markdown: ["markdown-editor", "markdown-to-html", "markdown-toc", "markdown-formatter", "markdown-link-extractor", "word-counter"],
+  text: [
+    "word-counter",
+    "text-cleaner",
+    "find-replace",
+    "case-converter",
+    "fancy-text-generator",
+    "text-redactor",
+    "slug-generator",
+    "hash-generator",
+    "token-counter",
+    "diff-viewer"
+  ]
 };

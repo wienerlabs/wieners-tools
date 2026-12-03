@@ -13,7 +13,8 @@ export type CategoryId =
   | "media"
   | "api"
   | "security"
-  | "network";
+  | "network"
+  | "text";
 
 export type ToolStatus = "ready" | "beta" | "soon";
 
@@ -28,7 +29,11 @@ export type ToolDefinition = {
   multiple?: boolean;
   maxSizeMB?: number;
   badges?: ToolBadge[];
+  engine?: EngineId;
+  group?: string;
 };
+
+export type EngineId = "text" | "markdown";
 
 export type ToolI18n = {
   name: string;

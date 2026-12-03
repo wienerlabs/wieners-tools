@@ -1,6 +1,8 @@
 import type { Locale } from "./i18n";
 
 export type DropKind =
+  | "html"
+  | "markdown"
   | "image"
   | "pdf"
   | "video"
@@ -68,6 +70,31 @@ export type SiteContent = {
     removeFavorite: string;
     seeAll: string;
     kinds: Record<DropKind, string>;
+  };
+  engine: {
+    input: string;
+    output: string;
+    copy: string;
+    copied: string;
+    download: string;
+    clear: string;
+    sample: string;
+    openFile: string;
+    again: string;
+    error: string;
+    empty: string;
+    on: string;
+    off: string;
+    chars: string;
+    lines: string;
+    preview: string;
+    options: string;
+  };
+  browse: {
+    eyebrow: string;
+    count: string;
+    others: string;
+    moreMatches: string;
   };
   nav: {
     menu: string;
@@ -276,7 +303,7 @@ export const content: Record<Locale, SiteContent> = {
       eyebrow: "{count} ücretsiz araç · kayıt yok · yükleme yok",
       title: "Her şey tarayıcınızda çalışır.",
       subtitle:
-        "Görsel, PDF ve videoyu sıkıştırın, dönüştürün ve düzenleyin ya da geliştirici, API ve güvenlik araçlarına uzanın. Dosyalarınız cihazınızda kalır."
+        "Görsel, PDF ve videoyu sıkıştırın, dönüştürün ve düzenleyin; metin, geliştirici, API ve güvenlik araçlarına uzanın. Dosyalarınız cihazınızda kalır."
     },
     toolsSection: {
       eyebrow: "Araçlar",
@@ -315,7 +342,32 @@ export const content: Record<Locale, SiteContent> = {
       addFavorite: "Favorilere ekle",
       removeFavorite: "Favorilerden çıkar",
       seeAll: "Tümünü gör ({count})",
-      kinds: { image: "Görsel", pdf: "PDF", video: "Video", audio: "Ses", svg: "SVG", json: "JSON", csv: "CSV", text: "Metin", file: "Dosya", jwt: "JWT", url: "Bağlantı", base64: "Base64", sql: "SQL", yaml: "YAML", cron: "Cron", color: "Renk", curl: "cURL", timestamp: "Zaman damgası" }
+      kinds: { image: "Görsel", pdf: "PDF", video: "Video", audio: "Ses", svg: "SVG", json: "JSON", csv: "CSV", text: "Metin", file: "Dosya", jwt: "JWT", url: "Bağlantı", base64: "Base64", sql: "SQL", yaml: "YAML", cron: "Cron", color: "Renk", curl: "cURL", timestamp: "Zaman damgası", html: "HTML", markdown: "Markdown" }
+    },
+    engine: {
+      input: "Metin",
+      output: "Sonuç",
+      copy: "Kopyala",
+      copied: "Kopyalandı",
+      download: "İndir",
+      clear: "Temizle",
+      sample: "Örnek",
+      openFile: "Dosya aç",
+      again: "Yeniden",
+      error: "Bu girdi işlenemedi.",
+      empty: "Sonuç burada görünecek.",
+      on: "Açık",
+      off: "Kapalı",
+      chars: "{count} karakter",
+      lines: "{count} satır",
+      preview: "Önizleme",
+      options: "Ayarlar"
+    },
+    browse: {
+      eyebrow: "Kategori",
+      count: "{count} araç",
+      others: "Diğer kategoriler",
+      moreMatches: "Diğer sonuçlar"
     },
     nav: {
       menu: "Menü",
@@ -396,7 +448,7 @@ export const content: Record<Locale, SiteContent> = {
       soonTitle: "Bu araç yakında geliyor",
       soonText:
         "Foundation hazır, implementasyon önümüzdeki sürümlerde. GitHub'dan ilerlemeyi takip edebilirsiniz.",
-      privacyNote: "Görselleriniz sunucumuza gönderilmez. Tüm işleme tarayıcınızda gerçekleşir.",
+      privacyNote: "Dosyalarınız ve metinleriniz sunucumuza gönderilmez. Her şey tarayıcınızda işlenir.",
       encryptedPdf: "Bu PDF şifreli. Önce şifresini kaldırın:",
       unlockTool: "PDF Şifresini Kaldır",
       wrongPassword: "Şifre yanlış.",
@@ -598,7 +650,7 @@ export const content: Record<Locale, SiteContent> = {
       eyebrow: "{count} free tools · no sign-up · no uploads",
       title: "Everything runs in your browser.",
       subtitle:
-        "Compress, convert and edit images, PDFs and video, or reach for developer, API and security utilities. Your files stay on your device."
+        "Compress, convert and edit images, PDFs and video, or reach for text, developer, API and security utilities. Your files stay on your device."
     },
     toolsSection: {
       eyebrow: "Tools",
@@ -637,7 +689,32 @@ export const content: Record<Locale, SiteContent> = {
       addFavorite: "Add to favorites",
       removeFavorite: "Remove from favorites",
       seeAll: "See all ({count})",
-      kinds: { image: "Image", pdf: "PDF", video: "Video", audio: "Audio", svg: "SVG", json: "JSON", csv: "CSV", text: "Text", file: "File", jwt: "JWT", url: "Link", base64: "Base64", sql: "SQL", yaml: "YAML", cron: "Cron", color: "Color", curl: "cURL", timestamp: "Timestamp" }
+      kinds: { image: "Image", pdf: "PDF", video: "Video", audio: "Audio", svg: "SVG", json: "JSON", csv: "CSV", text: "Text", file: "File", jwt: "JWT", url: "Link", base64: "Base64", sql: "SQL", yaml: "YAML", cron: "Cron", color: "Color", curl: "cURL", timestamp: "Timestamp", html: "HTML", markdown: "Markdown" }
+    },
+    engine: {
+      input: "Input",
+      output: "Result",
+      copy: "Copy",
+      copied: "Copied",
+      download: "Download",
+      clear: "Clear",
+      sample: "Sample",
+      openFile: "Open file",
+      again: "Again",
+      error: "This input could not be processed.",
+      empty: "The result will appear here.",
+      on: "On",
+      off: "Off",
+      chars: "{count} characters",
+      lines: "{count} lines",
+      preview: "Preview",
+      options: "Options"
+    },
+    browse: {
+      eyebrow: "Category",
+      count: "{count} tools",
+      others: "Other categories",
+      moreMatches: "More matches"
     },
     nav: {
       menu: "Menu",
@@ -920,7 +997,7 @@ export const content: Record<Locale, SiteContent> = {
       eyebrow: "{count} kostenlose Werkzeuge · ohne Anmeldung · ohne Upload",
       title: "Alles läuft in Ihrem Browser.",
       subtitle:
-        "Bilder, PDFs und Videos komprimieren, konvertieren und bearbeiten oder zu Entwickler-, API- und Sicherheitswerkzeugen greifen. Ihre Dateien bleiben auf Ihrem Gerät."
+        "Bilder, PDFs und Videos komprimieren, konvertieren und bearbeiten oder zu Text-, Entwickler-, API- und Sicherheitswerkzeugen greifen. Ihre Dateien bleiben auf Ihrem Gerät."
     },
     toolsSection: {
       eyebrow: "Werkzeuge",
@@ -959,7 +1036,32 @@ export const content: Record<Locale, SiteContent> = {
       addFavorite: "Zu Favoriten hinzufügen",
       removeFavorite: "Aus Favoriten entfernen",
       seeAll: "Alle anzeigen ({count})",
-      kinds: { image: "Bild", pdf: "PDF", video: "Video", audio: "Audio", svg: "SVG", json: "JSON", csv: "CSV", text: "Text", file: "Datei", jwt: "JWT", url: "Link", base64: "Base64", sql: "SQL", yaml: "YAML", cron: "Cron", color: "Farbe", curl: "cURL", timestamp: "Zeitstempel" }
+      kinds: { image: "Bild", pdf: "PDF", video: "Video", audio: "Audio", svg: "SVG", json: "JSON", csv: "CSV", text: "Text", file: "Datei", jwt: "JWT", url: "Link", base64: "Base64", sql: "SQL", yaml: "YAML", cron: "Cron", color: "Farbe", curl: "cURL", timestamp: "Zeitstempel", html: "HTML", markdown: "Markdown" }
+    },
+    engine: {
+      input: "Eingabe",
+      output: "Ergebnis",
+      copy: "Kopieren",
+      copied: "Kopiert",
+      download: "Herunterladen",
+      clear: "Leeren",
+      sample: "Beispiel",
+      openFile: "Datei öffnen",
+      again: "Erneut",
+      error: "Diese Eingabe konnte nicht verarbeitet werden.",
+      empty: "Das Ergebnis erscheint hier.",
+      on: "An",
+      off: "Aus",
+      chars: "{count} Zeichen",
+      lines: "{count} Zeilen",
+      preview: "Vorschau",
+      options: "Optionen"
+    },
+    browse: {
+      eyebrow: "Kategorie",
+      count: "{count} Werkzeuge",
+      others: "Weitere Kategorien",
+      moreMatches: "Weitere Treffer"
     },
     nav: {
       menu: "Menü",
@@ -1242,7 +1344,7 @@ export const content: Record<Locale, SiteContent> = {
       eyebrow: "{count} أداة مجانية · دون تسجيل · دون رفع",
       title: "كل شيء يعمل في متصفحك.",
       subtitle:
-        "اضغط الصور وملفات PDF والفيديو وحوّلها وعدّلها، أو استخدم أدوات المطوّرين وواجهات API والأمان. تبقى ملفاتك على جهازك."
+        "اضغط الصور وملفات PDF والفيديو وحوّلها وعدّلها، أو استخدم أدوات النصوص والمطوّرين وواجهات API والأمان. تبقى ملفاتك على جهازك."
     },
     toolsSection: {
       eyebrow: "الأدوات",
@@ -1281,7 +1383,32 @@ export const content: Record<Locale, SiteContent> = {
       addFavorite: "أضف إلى المفضلة",
       removeFavorite: "أزل من المفضلة",
       seeAll: "عرض الكل ({count})",
-      kinds: { image: "صورة", pdf: "PDF", video: "فيديو", audio: "صوت", svg: "SVG", json: "JSON", csv: "CSV", text: "نص", file: "ملف", jwt: "JWT", url: "رابط", base64: "Base64", sql: "SQL", yaml: "YAML", cron: "Cron", color: "لون", curl: "cURL", timestamp: "طابع زمني" }
+      kinds: { image: "صورة", pdf: "PDF", video: "فيديو", audio: "صوت", svg: "SVG", json: "JSON", csv: "CSV", text: "نص", file: "ملف", jwt: "JWT", url: "رابط", base64: "Base64", sql: "SQL", yaml: "YAML", cron: "Cron", color: "لون", curl: "cURL", timestamp: "طابع زمني", html: "HTML", markdown: "Markdown" }
+    },
+    engine: {
+      input: "المدخلات",
+      output: "النتيجة",
+      copy: "نسخ",
+      copied: "تم النسخ",
+      download: "تنزيل",
+      clear: "مسح",
+      sample: "مثال",
+      openFile: "فتح ملف",
+      again: "مرة أخرى",
+      error: "تعذّرت معالجة هذا الإدخال.",
+      empty: "ستظهر النتيجة هنا.",
+      on: "تشغيل",
+      off: "إيقاف",
+      chars: "{count} حرفًا",
+      lines: "{count} سطرًا",
+      preview: "معاينة",
+      options: "الخيارات"
+    },
+    browse: {
+      eyebrow: "الفئة",
+      count: "{count} أداة",
+      others: "فئات أخرى",
+      moreMatches: "نتائج أخرى"
     },
     nav: {
       menu: "القائمة",

@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 import type { Locale } from "@/lib/i18n";
-import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
+import type { EngineId, ToolDefinition, ToolI18n } from "@/lib/tools/types";
 
 type ToolComponentProps = {
   locale: Locale;
@@ -147,6 +147,11 @@ export const TOOL_COMPONENTS: Record<string, ComponentType<ToolComponentProps>> 
   // llm-compare — status:soon, workbench placeholder
 };
 
-export function getToolComponent(slug: string): ComponentType<ToolComponentProps> | null {
-  return TOOL_COMPONENTS[slug] ?? null;
+const ENGINE_COMPONENTS: Record<EngineId, ComponentType<ToolComponentProps>> = {
+  text: dynamic(() => import("./engines/text"), { ssr: false, loading: Loader }),
+  markdown: dynamic(() => import("./engines/markdown"), { ssr: false, loading: Loader })
+};
+
+export function getToolComponent(slug: string, engine?: EngineId): ComponentType<ToolComponentProps> | null {
+  return TOOL_COMPONENTS[slug] ?? (engine ? ENGINE_COMPONENTS[engine] : null);
 }

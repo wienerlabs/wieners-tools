@@ -14,7 +14,7 @@ type ToolRunnerHostProps = {
 
 export function ToolRunnerHost({ locale, tool, i18n }: ToolRunnerHostProps) {
   const ui = content[locale].workbench;
-  const Component = getToolComponent(tool.slug);
+  const Component = getToolComponent(tool.slug, tool.engine);
 
   if (!Component || tool.status === "soon") {
     return (

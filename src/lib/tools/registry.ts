@@ -1,6 +1,7 @@
 import type { CategoryId, ToolDefinition } from "./types";
+import { packTools } from "./packs";
 
-export const tools: ToolDefinition[] = [
+const coreTools: ToolDefinition[] = [
   // ------------- Compression
   {
     slug: "compress-image",
@@ -669,6 +670,8 @@ export const tools: ToolDefinition[] = [
   { slug: "cron-builder",      category: "network", icon: "CalendarClock", status: "ready", accept: "", badges: ["fast", "clientside"] },
   { slug: "timestamp",         category: "network", icon: "Clock",         status: "ready", accept: "", badges: ["fast", "clientside"] }
 ];
+
+export const tools: ToolDefinition[] = [...coreTools, ...packTools];
 
 export function getTool(slug: string): ToolDefinition | undefined {
   return tools.find((tool) => tool.slug === slug);

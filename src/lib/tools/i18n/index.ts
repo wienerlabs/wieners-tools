@@ -4,10 +4,13 @@ import { toolsTR } from "./tr";
 import { toolsEN } from "./en";
 import { toolsDE } from "./de";
 import { toolsAR } from "./ar";
+import { textPackEN, textPackTR } from "../packs/text-i18n";
+
+const english: ToolI18nBundle = { ...toolsEN, ...textPackEN };
 
 const bundles: Record<Locale, ToolI18nBundle> = {
-  tr: toolsTR,
-  en: toolsEN,
+  tr: { ...toolsTR, ...textPackTR },
+  en: english,
   de: toolsDE,
   ar: toolsAR
 };
@@ -15,7 +18,7 @@ const bundles: Record<Locale, ToolI18nBundle> = {
 export function getToolI18n(slug: string, locale: Locale): ToolI18n {
   const bundle = bundles[locale];
   return (
-    bundle[slug] ?? toolsEN[slug] ?? {
+    bundle[slug] ?? english[slug] ?? {
       name: slug,
       short: slug,
       description: slug,

@@ -1,7 +1,7 @@
 import type { Locale } from "@/lib/i18n";
 import { content } from "@/lib/content";
 import { normalizeSearch } from "@/lib/search";
-import { localizedCategory } from "./categories";
+import { categoryOrder, localizedCategory } from "./categories";
 import { getToolI18n } from "./i18n";
 import { tools } from "./registry";
 
@@ -35,7 +35,11 @@ export function buildSearchIndex(locale: Locale): SearchIndex {
     { n: page.glossaryPage.nav, d: page.home.resources.glossary, h: `${base}/glossary/` },
     { n: page.gallery.nav, d: page.home.resources.components, h: `${base}/components/` },
     { n: page.nav.about, d: page.about.intro, h: `${base}/about/` },
-    { n: page.feedback.title, d: page.feedback.intro, h: `${base}/feedback/` }
+    { n: page.feedback.title, d: page.feedback.intro, h: `${base}/feedback/` },
+    ...categoryOrder.map((id) => {
+      const category = localizedCategory(locale, id);
+      return { n: category.name, d: category.short, h: `${base}/category/${id}/` };
+    })
   ].map((item) => ({ ...item, k: normalizeSearch(`${item.n} ${item.d}`) }));
   return { tools: indexTools, pages };
 }

@@ -6,6 +6,7 @@ import { CornerDownLeft, FileText, Search, Star, History, Wrench } from "lucide-
 import { normalizeSearch } from "@/lib/search";
 import { useFavorites, useRecents } from "@/lib/user-tools";
 import type { SearchIndex } from "@/lib/tools/search-index";
+import { loadSearchIndex } from "@/lib/search-client";
 
 export const PALETTE_EVENT = "ws:palette";
 
@@ -47,23 +48,14 @@ export function CommandPalette({ locale, labels }: { locale: string; labels: Pal
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
-  const loading = useRef(false);
   const favorites = useFavorites();
   const recents = useRecents();
   const listId = useId();
 
   const load = useCallback(() => {
-    if (loading.current) return;
-    loading.current = true;
-    fetch(`/${locale}/search.json`)
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: SearchIndex | null) => {
-        if (data) setIndex(data);
-        else loading.current = false;
-      })
-      .catch(() => {
-        loading.current = false;
-      });
+    loadSearchIndex(locale).then((data) => {
+      if (data) setIndex(data);
+    });
   }, [locale]);
 
   const show = useCallback(() => {

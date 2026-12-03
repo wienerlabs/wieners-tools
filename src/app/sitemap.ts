@@ -3,6 +3,7 @@ import { locales } from "@/lib/i18n";
 import { absoluteUrl } from "@/lib/site";
 import { getAllSlugs } from "@/lib/tools/registry";
 import { CATALOG_ORDER } from "@/lib/catalogs";
+import { categoryOrder } from "@/lib/tools/categories";
 
 export const dynamic = "force-static";
 
@@ -39,6 +40,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: new Date(),
         changeFrequency: "monthly",
         priority: 0.6
+      });
+    }
+    for (const id of categoryOrder) {
+      entries.push({
+        url: absoluteUrl(`/${locale}/category/${id}/`),
+        lastModified: new Date(),
+        changeFrequency: "weekly",
+        priority: 0.7
       });
     }
     for (const slug of slugs) {
