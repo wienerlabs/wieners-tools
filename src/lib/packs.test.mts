@@ -8,9 +8,15 @@ import { FANCY_STYLES, TEXT_SPECS, stylize, toPlain } from "./tools/packs/text.t
 import { textPackEN, textPackTR } from "./tools/packs/text-i18n.ts";
 import { CALC_SPECS } from "./tools/packs/calc.ts";
 import { calcPackEN, calcPackTR } from "./tools/packs/calc-i18n.ts";
+import { GENERATE_SPECS, barcodeBars } from "./tools/packs/generate.ts";
+import { generatePackEN, generatePackTR } from "./tools/packs/generate-i18n.ts";
+import { barcodeSvg } from "./tools/packs/barcode-svg.ts";
 
-const SPECS = [...TEXT_SPECS, ...MARKDOWN_SPECS, ...CALC_SPECS];
-const BUNDLES = { en: { ...textPackEN, ...calcPackEN }, tr: { ...textPackTR, ...calcPackTR } };
+const SPECS = [...TEXT_SPECS, ...MARKDOWN_SPECS, ...CALC_SPECS, ...GENERATE_SPECS];
+const BUNDLES = {
+  en: { ...textPackEN, ...calcPackEN, ...generatePackEN },
+  tr: { ...textPackTR, ...calcPackTR, ...generatePackTR }
+};
 
 function run(slug: string, input: string, overrides: Record<string, string | number | boolean> = {}, locale = "en") {
   const spec = SPECS.find((item) => item.slug === slug);
@@ -182,4 +188,22 @@ test("unit conversion and number parsing", () => {
   assert.equal(rows("number-base-converter", "ff", { fromBase: 16 })["base.10"], "255");
   assert.equal(metric("average-calculator", {}, "mean"), "-");
   assert.equal(resultText(run("average-calculator", "1.234,5\n10")).split("\n")[0], "mean\t622.25");
+});
+
+test("generators respect ranges and encode codes correctly", () => {
+  const numbers = text("random-number", "", { min: 1, max: 10, count: 10, unique: true, sorted: true }).split("\n").map(Number);
+  assert.deepEqual(numbers, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.throws(() => run("random-number", "", { min: 1, max: 3, count: 5, unique: true }));
+  assert.match(text("secret-generator", "", { bytes: "32", format: "hex", count: 1 }), /^[0-9a-f]{64}$/);
+  assert.match(text("nanoid-generator", "", { size: 21, count: 1, alphabet: "urlSafe" }), /^[\w-]{21}$/);
+  assert.equal(text("random-string", "", { length: 40, count: 1, lowercase: false, uppercase: false, digits: true, symbols: false }).replace(/\d/g, ""), "");
+  assert.equal(text("wifi-qr", "", { ssid: "Cafe;Bar", password: "p:a\\ss", encryption: "WPA", hidden: true }), "WIFI:T:WPA;S:Cafe\\;Bar;P:p\\:a\\\\ss;H:true;;");
+  assert.equal(text("wifi-qr", "", { ssid: "Open", password: "x", encryption: "nopass", hidden: false }), "WIFI:T:nopass;S:Open;;");
+  const card = text("vcard-qr", "", { fullName: "Ada King Lovelace", organization: "", jobTitle: "", phone: "+44 (20) 7946", email: "", website: "" });
+  assert.equal(card, "BEGIN:VCARD\r\nVERSION:3.0\r\nN:Lovelace;Ada King;;;\r\nFN:Ada King Lovelace\r\nTEL;TYPE=CELL:+44207946\r\nEND:VCARD");
+  assert.equal(text("ean-barcode", "590123412345"), "5901234123457");
+  assert.equal(text("upc-barcode", "03600029145"), "036000291452");
+  assert.throws(() => run("barcode-generator", "12345", { format: "EAN13" }));
+  const svg = barcodeSvg(barcodeBars("<A&B>", "CODE128"));
+  assert.ok(svg.includes("&lt;A&amp;B&gt;") && !svg.includes("<A&B>"));
 });

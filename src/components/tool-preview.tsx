@@ -830,6 +830,13 @@ function body(spec: PreviewSpec): ReactNode {
           ))}
         </span>
       );
+    case "barcode":
+      return (
+        <span className="ws-pv-barcode">
+          <span className="ws-pv-barcode-code" dangerouslySetInnerHTML={{ __html: spec.svg }} />
+          <em>{spec.caption}</em>
+        </span>
+      );
     case "doc":
       return (
         <span className="ws-pv-doc" dir="auto">

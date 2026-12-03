@@ -93,6 +93,11 @@ export default async function CategoryPage({ params }: PageProps) {
             categories: page.toolsSection.eyebrow
           }}
         >
+          {ungrouped.length > 0 ? (
+            <section className="ws-category" data-section>
+              <Grid locale={locale} items={ungrouped} />
+            </section>
+          ) : null}
           {groups.map((group) => (
             <section key={group} id={group} className="ws-category" data-section>
               <header className="ws-category-head">
@@ -101,11 +106,6 @@ export default async function CategoryPage({ params }: PageProps) {
               <Grid locale={locale} items={items.filter((tool) => tool.group === group)} />
             </section>
           ))}
-          {ungrouped.length > 0 ? (
-            <section className="ws-category" data-section>
-              <Grid locale={locale} items={ungrouped} />
-            </section>
-          ) : null}
         </ToolExplorer>
       </SiteShell>
     </>

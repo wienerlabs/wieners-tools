@@ -3,13 +3,15 @@ import type { TextSpec } from "./types";
 import { TEXT_SPECS } from "./text";
 import { MARKDOWN_SPECS } from "./markdown";
 import { CALC_SPECS } from "./calc";
+import { GENERATE_SPECS } from "./generate";
 
 type Pack = { engine: EngineId; category: CategoryId; specs: TextSpec[] };
 
 const PACKS: Pack[] = [
   { engine: "text", category: "text", specs: TEXT_SPECS },
   { engine: "markdown", category: "text", specs: MARKDOWN_SPECS },
-  { engine: "calc", category: "calculators", specs: CALC_SPECS }
+  { engine: "calc", category: "calculators", specs: CALC_SPECS },
+  { engine: "generate", category: "generation", specs: GENERATE_SPECS }
 ];
 
 const FEATURED = [

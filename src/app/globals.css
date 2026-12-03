@@ -8979,3 +8979,83 @@ a.ws-tool-card:hover .ws-pv > * {
 .ws-text-io-pane > .ws-engine-table-wrap {
   margin-top: 4px;
 }
+
+.ws-engine-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.ws-engine-image img {
+  display: block;
+  max-width: min(100%, 360px);
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.ws-engine-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ws-engine-swatches li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.ws-engine-swatch {
+  grid-column: 1 / -1;
+  height: 64px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(16, 24, 40, 0.08);
+}
+
+.ws-engine-swatches code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.ws-pv-barcode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.ws-pv-barcode-code {
+  display: block;
+  width: 150px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 10px 20px -14px rgba(16, 24, 40, 0.5);
+}
+
+.ws-pv-barcode-code svg {
+  display: block;
+  width: 100%;
+  height: 56px;
+}
+
+.ws-pv-barcode em {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
