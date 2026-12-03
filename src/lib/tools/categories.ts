@@ -43,7 +43,7 @@ const tr: CategoryBundle = {
   generation: {
     name: "Üretim",
     short: "Yeni içerik üret",
-    description: "QR kod, palet, mockup, ASCII art, OG görsel."
+    description: "QR kod, barkod, rastgele sayı ve metin, palet, mockup, ASCII art, OG görsel."
   },
   metadata: {
     name: "Meta & Animasyon",
@@ -121,7 +121,7 @@ const en: CategoryBundle = {
   generation: {
     name: "Generation",
     short: "Generate new content",
-    description: "QR codes, palettes, device mockups, ASCII art, OG images."
+    description: "QR codes, barcodes, random numbers and strings, palettes, device mockups, ASCII art, OG images."
   },
   metadata: {
     name: "Meta & Animation",
@@ -199,7 +199,7 @@ const de: CategoryBundle = {
   generation: {
     name: "Generierung",
     short: "Neue Inhalte",
-    description: "QR-Codes, Paletten, Geräte-Mockups, ASCII-Art, OG-Bilder."
+    description: "QR-Codes, Barcodes, Zufallszahlen und -texte, Paletten, Geräte-Mockups, ASCII-Art, OG-Bilder."
   },
   metadata: {
     name: "Meta & Animation",
@@ -277,7 +277,7 @@ const ar: CategoryBundle = {
   generation: {
     name: "التوليد",
     short: "محتوى جديد",
-    description: "رموز QR، لوحات الألوان، نماذج الأجهزة، ASCII، صور OG."
+    description: "رموز QR، الباركود، أرقام ونصوص عشوائية، لوحات الألوان، نماذج الأجهزة، ASCII، صور OG."
   },
   metadata: {
     name: "الميتا والرسوم",
@@ -335,7 +335,7 @@ export const categoryContent: Record<Locale, CategoryBundle> = { tr, en, de, ar 
 
 export const groupOrder = [
   "count", "clean", "lines", "case", "extract", "fancy", "encode", "markdown", "finance", "business", "math", "dates", "units", "health",
-  "everyday", "design"
+  "everyday", "design", "random", "codes"
 ];
 
 export const categoryGroups: Record<Locale, Record<string, string>> = {
@@ -355,7 +355,9 @@ export const categoryGroups: Record<Locale, Record<string, string>> = {
     units: "Birimler",
     health: "Sağlık",
     everyday: "Günlük",
-    design: "Tasarım birimleri"
+    design: "Tasarım birimleri",
+    random: "Rastgele",
+    codes: "QR ve barkod"
   },
   en: {
     case: "Letter case",
@@ -373,7 +375,9 @@ export const categoryGroups: Record<Locale, Record<string, string>> = {
     units: "Units",
     health: "Health",
     everyday: "Everyday",
-    design: "Design units"
+    design: "Design units",
+    random: "Random",
+    codes: "QR codes and barcodes"
   },
   de: {
     case: "Groß- und Kleinschreibung",
@@ -391,7 +395,9 @@ export const categoryGroups: Record<Locale, Record<string, string>> = {
     units: "Einheiten",
     health: "Gesundheit",
     everyday: "Alltag",
-    design: "Design-Einheiten"
+    design: "Design-Einheiten",
+    random: "Zufall",
+    codes: "QR-Codes und Barcodes"
   },
   ar: {
     case: "حالة الأحرف",
@@ -409,7 +415,9 @@ export const categoryGroups: Record<Locale, Record<string, string>> = {
     units: "الوحدات",
     health: "الصحة",
     everyday: "الحياة اليومية",
-    design: "وحدات التصميم"
+    design: "وحدات التصميم",
+    random: "عشوائي",
+    codes: "رموز QR والباركود"
   }
 };
 

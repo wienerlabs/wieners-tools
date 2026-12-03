@@ -31,5 +31,11 @@ export function resultText(result: TextResult, label: (key: string) => string = 
       return result.html;
     case "table":
       return [result.head, ...result.rows].map((row) => row.join("\t")).join("\n");
+    case "swatches":
+      return result.colors.join("\n");
+    case "qr":
+      return result.data;
+    case "barcode":
+      return result.label;
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { Check, Copy, Download, Eraser, FileUp, RotateCcw, Shuffle } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
@@ -10,11 +10,68 @@ import { content } from "@/lib/content";
 import { FieldRow, NumberInput, OptionsPanel, Select, TextInput, Toggle } from "@/components/options-panel";
 import { useTextHandoff } from "@/lib/handoff";
 import { downloadBlob } from "@/lib/tools/utils";
+import { barcodeSvg } from "@/lib/tools/packs/barcode-svg";
 
 export type EngineProps = { locale: Locale; tool: ToolDefinition; i18n: ToolI18n };
 
 type EngineUi = (typeof content)[Locale]["engine"];
 type Label = (key: string, fallback?: string) => string;
+
+const secureRandom = () => globalThis.crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
+const svgUrl = (svg: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+
+async function svgToPng(svg: string, scale: number) {
+  const image = new Image();
+  image.src = svgUrl(svg);
+  await image.decode();
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(image.naturalWidth * scale);
+  canvas.height = Math.round(image.naturalHeight * scale);
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("canvas");
+  context.fillStyle = "#ffffff";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  return new Promise<Blob>((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("png"))), "image/png"));
+}
+
+function ImageResult({ svg, name, ui, scale, alt }: { svg: string; name: string; ui: EngineUi; scale: number; alt: string }) {
+  if (!svg) return <p className="ws-text-io-note">{ui.empty}</p>;
+  return (
+    <div className="ws-engine-image">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={svgUrl(svg)} alt={alt} />
+      <div className="ws-text-io-actions">
+        <button type="button" className="ws-icon-button" onClick={() => downloadBlob(new Blob([svg], { type: "image/svg+xml" }), `${name}.svg`)}>
+          <Download size={14} aria-hidden="true" />
+          <span>SVG</span>
+        </button>
+        <button type="button" className="ws-icon-button" onClick={async () => downloadBlob(await svgToPng(svg, scale), `${name}.png`)}>
+          <Download size={14} aria-hidden="true" />
+          <span>PNG</span>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function QrResult({ data, ui }: { data: string; ui: EngineUi }) {
+  const [svg, setSvg] = useState({ data: "", markup: "" });
+  useEffect(() => {
+    let alive = true;
+    import("qrcode")
+      .then(({ default: QRCode }) =>
+        QRCode.toString(data, { type: "svg", margin: 2, errorCorrectionLevel: "M", color: { dark: "#101828ff", light: "#ffffffff" } })
+      )
+      .then((markup) => {
+        if (alive) setSvg({ data, markup: markup.replace(/<svg /, '<svg width="512" height="512" ') });
+      });
+    return () => {
+      alive = false;
+    };
+  }, [data]);
+  return <ImageResult svg={svg.data === data ? svg.markup : ""} name="qr-code" ui={ui} scale={2} alt={data} />;
+}
 
 const OPEN_ACCEPT = ".txt,.md,.markdown,.html,.htm,.csv,.json,.xml,.yaml,.yml,.log,text/*";
 
@@ -208,6 +265,22 @@ function ResultBody({
       );
     case "table":
       return <DataTable head={result.head} rows={result.rows} />;
+    case "swatches":
+      return (
+        <ul className="ws-engine-swatches">
+          {result.colors.map((color, index) => (
+            <li key={`${color}-${index}`}>
+              <span className="ws-engine-swatch" style={{ background: color }} aria-hidden="true" />
+              <code>{color}</code>
+              <CopyButton text={color} ui={ui} compact />
+            </li>
+          ))}
+        </ul>
+      );
+    case "qr":
+      return <QrResult data={result.data} ui={ui} />;
+    case "barcode":
+      return <ImageResult svg={barcodeSvg(result.bars)} name={`barcode-${result.label}`} ui={ui} scale={3} alt={result.label} />;
   }
 }
 
@@ -233,7 +306,7 @@ function EngineOutput({
   const label = useMemo(() => labeler(i18n), [i18n]);
   const outcome = useMemo((): { result: TextResult | null; error: string } => {
     try {
-      return { result: normalizeResult(spec.run(input, options, { locale, random: Math.random, label })), error: "" };
+      return { result: normalizeResult(spec.run(input, options, { locale, random: secureRandom, label })), error: "" };
     } catch (error) {
       return { result: null, error: error instanceof Error ? error.message : String(error) };
     }

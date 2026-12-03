@@ -6,7 +6,15 @@ import { markdownBlocks } from "@/lib/tools/packs/markdown";
 import { defaultOptions, localize, normalizeResult, resultText } from "@/lib/tools/packs/runtime";
 import { getToolI18n } from "@/lib/tools/i18n";
 import { content } from "@/lib/content";
-import { seeded } from "./compute";
+import { qrSvg, seeded } from "./compute";
+import { barcodeSvg } from "@/lib/tools/packs/barcode-svg";
+
+function qrCaption(data: string) {
+  const wifi = data.match(/^WIFI:.*?S:((?:\\.|[^;])*);/);
+  if (wifi) return `Wi-Fi ${wifi[1].replace(/\\(.)/g, "$1")}`;
+  const card = data.match(/\nFN:([^\r\n]*)/);
+  return card ? card[1] : data.slice(0, 24);
+}
 
 const DOT = String.fromCharCode(0xb7);
 const TAB = String.fromCharCode(0x2192);
@@ -30,7 +38,7 @@ function metricRows(result: TextResult, label: (key: string) => string): Array<[
   return [];
 }
 
-export function packPreview(slug: string, locale: Locale): PreviewSpec | null {
+export async function packPreview(slug: string, locale: Locale): Promise<PreviewSpec | null> {
   const spec = packSpec(slug);
   if (!spec) return null;
   const i18n = getToolI18n(slug, locale);
@@ -78,6 +86,12 @@ export function packPreview(slug: string, locale: Locale): PreviewSpec | null {
       return null;
     case "doc":
       return { kind: "doc", blocks: markdownBlocks(sample).slice(0, 5) };
+    case "swatches":
+      return result.kind === "swatches" ? { kind: "swatches", colors: result.colors.slice(0, 5).map((color) => ({ hex: color })) } : null;
+    case "qr":
+      return result.kind === "qr" ? { kind: "qr", svg: await qrSvg(result.data), caption: qrCaption(result.data) } : null;
+    case "barcode":
+      return result.kind === "barcode" ? { kind: "barcode", svg: barcodeSvg(result.bars, false), caption: result.label } : null;
     case "calc": {
       const [first] = metricRows(result, label);
       if (!first) return null;

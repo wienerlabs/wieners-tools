@@ -26,11 +26,27 @@ export type TextResult =
       table?: { head: string[]; rows: string[][] };
     }
   | { kind: "html"; html: string }
-  | { kind: "table"; head: string[]; rows: string[][] };
+  | { kind: "table"; head: string[]; rows: string[][] }
+  | { kind: "swatches"; colors: string[] }
+  | { kind: "qr"; data: string }
+  | { kind: "barcode"; bars: Array<{ data: string; text: string }>; label: string };
 
 export type RunContext = { locale: string; random: () => number; label: (key: string) => string };
 
-export type PreviewStyle = "transform" | "lines" | "chips" | "stat" | "kv" | "code" | "table" | "doc" | "convert" | "calc";
+export type PreviewStyle =
+  | "transform"
+  | "lines"
+  | "chips"
+  | "stat"
+  | "kv"
+  | "code"
+  | "table"
+  | "doc"
+  | "convert"
+  | "calc"
+  | "swatches"
+  | "qr"
+  | "barcode";
 
 export type TextSpec = {
   slug: string;

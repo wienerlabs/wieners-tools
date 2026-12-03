@@ -6,11 +6,12 @@ import { toolsDE } from "./de";
 import { toolsAR } from "./ar";
 import { textPackEN, textPackTR } from "../packs/text-i18n";
 import { calcPackEN, calcPackTR } from "../packs/calc-i18n";
+import { generatePackEN, generatePackTR } from "../packs/generate-i18n";
 
-const english: ToolI18nBundle = { ...toolsEN, ...textPackEN, ...calcPackEN };
+const english: ToolI18nBundle = { ...toolsEN, ...textPackEN, ...calcPackEN, ...generatePackEN };
 
 const bundles: Record<Locale, ToolI18nBundle> = {
-  tr: { ...toolsTR, ...textPackTR, ...calcPackTR },
+  tr: { ...toolsTR, ...textPackTR, ...calcPackTR, ...generatePackTR },
   en: english,
   de: toolsDE,
   ar: toolsAR
