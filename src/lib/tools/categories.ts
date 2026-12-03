@@ -11,6 +11,7 @@ export const categoryOrder: CategoryId[] = [
   "pdf",
   "text",
   "calculators",
+  "time",
   "media",
   "design",
   "developer",
@@ -94,6 +95,11 @@ const tr: CategoryBundle = {
     name: "Hesaplayıcılar",
     short: "Finans, tarih, birim, sağlık",
     description: "KDV, kredi ve faizden yüzde, tarih ve birim çevirmeye, sağlık ve tasarım ölçülerine kadar her şeyi tarayıcıda hesaplayın."
+  },
+  time: {
+    name: "Zaman",
+    short: "Kronometre, sayaç, dünya saati",
+    description: "Kronometre, geri sayım, pomodoro, bir tarihe kalan süre ve dünya saati; hepsi tarayıcıda, kurulum yok."
   }
 };
 
@@ -172,6 +178,11 @@ const en: CategoryBundle = {
     name: "Calculators",
     short: "Finance, dates, units, health",
     description: "From VAT, loans and interest to percentages, dates, unit conversion, health and design units, all calculated in your browser."
+  },
+  time: {
+    name: "Time",
+    short: "Stopwatch, timers, world clock",
+    description: "A stopwatch, countdown timers, pomodoro, the time left until a date and a world clock, all in your browser with nothing to install."
   }
 };
 
@@ -250,6 +261,11 @@ const de: CategoryBundle = {
     name: "Rechner",
     short: "Finanzen, Datum, Einheiten, Gesundheit",
     description: "Von Mehrwertsteuer, Krediten und Zinsen bis zu Prozenten, Datum, Einheiten, Gesundheit und Design-Maßen, alles im Browser berechnet."
+  },
+  time: {
+    name: "Zeit",
+    short: "Stoppuhr, Timer, Weltuhr",
+    description: "Stoppuhr, Countdown-Timer, Pomodoro, die Zeit bis zu einem Datum und eine Weltuhr, alles im Browser ohne Installation."
   }
 };
 
@@ -328,6 +344,11 @@ const ar: CategoryBundle = {
     name: "الحاسبات",
     short: "المالية والتاريخ والوحدات والصحة",
     description: "من ضريبة القيمة المضافة والقروض والفوائد إلى النسب المئوية والتواريخ وتحويل الوحدات والصحة ووحدات التصميم، كل ذلك في متصفحك."
+  },
+  time: {
+    name: "الوقت",
+    short: "ساعة إيقاف ومؤقتات وساعة عالمية",
+    description: "ساعة إيقاف ومؤقتات عد تنازلي وبومودورو والوقت المتبقي حتى تاريخ وساعة عالمية، كل ذلك في متصفحك دون تثبيت."
   }
 };
 

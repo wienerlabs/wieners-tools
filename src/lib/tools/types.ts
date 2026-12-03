@@ -15,7 +15,8 @@ export type CategoryId =
   | "security"
   | "network"
   | "text"
-  | "calculators";
+  | "calculators"
+  | "time";
 
 export type ToolStatus = "ready" | "beta" | "soon";
 
