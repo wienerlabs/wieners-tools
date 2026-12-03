@@ -56,6 +56,19 @@ function jwtSample() {
   return `${header}.${payload}.4kq9Z3nVbXyQ`;
 }
 
+const WORLD_MOMENT = Date.UTC(2026, 11, 3, 11, 30);
+
+function worldRows(say: Say): Array<[string, string]> {
+  const time = (zone: string) =>
+    new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: zone }).format(WORLD_MOMENT);
+  return [
+    [say("İstanbul", "Istanbul"), time("Europe/Istanbul")],
+    [say("Londra", "London"), time("Europe/London")],
+    ["New York", time("America/New_York")],
+    [say("Tokyo", "Tokyo"), time("Asia/Tokyo")]
+  ];
+}
+
 const builders: Record<string, Builder> = {
   "compress-image": () => ({ kind: "photo", overlay: "badge", text: "4.2 MB → 980 KB", detail: "-77%" }),
   "optimize-svg": () => ({ kind: "sizes", format: "SVG", from: "48 KB", to: "11 KB", saved: "-77%" }),
@@ -323,8 +336,32 @@ const builders: Record<string, Builder> = {
     ]
   }),
   "cron-builder": (say) => ({ kind: "transform", input: "0 9 * * 1-5", output: say("Hafta içi her gün 09:00'da", "At 09:00 on weekdays"), mono: false }),
-  timestamp: () => ({ kind: "transform", input: "1767225600", output: new Date(1767225600 * 1000).toISOString().replace(".000", ""), mono: true })
+  timestamp: () => ({ kind: "transform", input: "1767225600", output: new Date(1767225600 * 1000).toISOString().replace(".000", ""), mono: true }),
+  stopwatch: (say) => ({ kind: "digits", value: "01:42.37", label: say("3 tur", "3 laps"), ring: 0.7 }),
+  timer: (say) => ({ kind: "digits", value: "04:12", label: say("5 dk", "5 min"), ring: 0.84 }),
+  "pomodoro-timer": (say) => ({ kind: "digits", value: "25:00", label: say("Odak", "Focus"), ring: 1 }),
+  "countdown-timer": (say) => {
+    const now = Date.now();
+    const target = Date.UTC(new Date(now).getUTCFullYear() + 1, 0, 1);
+    const start = Date.UTC(new Date(now).getUTCFullYear(), 0, 1);
+    return {
+      kind: "digits",
+      value: `${Math.ceil((target - now) / 86400000)} ${say("gün", "days")}`,
+      label: String(new Date(target).getUTCFullYear()),
+      ring: (now - start) / (target - start)
+    };
+  },
+  "world-clock": (say) => ({ kind: "kv", rows: worldRows(say) }),
+  metronome: () => ({ kind: "digits", value: "120", label: "BPM", ring: 0.25 }),
+  "tone-generator": () => ({ kind: "wave", seed: 440, label: "440 Hz" }),
+  "noise-generator": (say) => ({ kind: "wave", seed: 7, label: say("Pembe gürültü", "Pink noise") }),
+  "qr-scanner": async (say) => ({
+    kind: "qr",
+    svg: await qrSvg("https://wienerlabs.xyz"),
+    caption: say("Okundu: wienerlabs.xyz", "Read: wienerlabs.xyz")
+  })
 };
+
 
 export function hasCorePreview(slug: string) {
   return slug in builders;

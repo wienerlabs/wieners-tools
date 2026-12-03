@@ -142,6 +142,16 @@ export const TOOL_COMPONENTS: Record<string, ComponentType<ToolComponentProps>> 
   // Architect — AI-powered Mermaid diagram generator (calls Claude Haiku via architect-api proxy)
   architect: dynamic(() => import("./architect"), { ssr: false, loading: Loader }),
 
+  stopwatch: dynamic(() => import("./stopwatch"), { ssr: false, loading: Loader }),
+  timer: dynamic(() => import("./timer"), { ssr: false, loading: Loader }),
+  "pomodoro-timer": dynamic(() => import("./pomodoro-timer"), { ssr: false, loading: Loader }),
+  "countdown-timer": dynamic(() => import("./countdown-timer"), { ssr: false, loading: Loader }),
+  "world-clock": dynamic(() => import("./world-clock"), { ssr: false, loading: Loader }),
+  metronome: dynamic(() => import("./metronome"), { ssr: false, loading: Loader }),
+  "tone-generator": dynamic(() => import("./tone-generator"), { ssr: false, loading: Loader }),
+  "noise-generator": dynamic(() => import("./noise-generator"), { ssr: false, loading: Loader }),
+  "qr-scanner": dynamic(() => import("./qr-scanner"), { ssr: false, loading: Loader }),
+
   // Video Downloader — landing page for the wiener-dl-mac native app
   "video-downloader": dynamic(() => import("./video-downloader"), { ssr: false, loading: Loader })
   // llm-compare — status:soon, workbench placeholder

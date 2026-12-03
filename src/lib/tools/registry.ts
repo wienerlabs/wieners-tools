@@ -668,7 +668,17 @@ const coreTools: ToolDefinition[] = [
   { slug: "ip-cidr",           category: "network", icon: "Network",       status: "ready", accept: "", badges: ["fast", "clientside"] },
   { slug: "dns-lookup",        category: "network", icon: "Globe",         status: "ready", accept: "", badges: ["new", "clientside"] },
   { slug: "cron-builder",      category: "network", icon: "CalendarClock", status: "ready", accept: "", badges: ["fast", "clientside"] },
-  { slug: "timestamp",         category: "network", icon: "Clock",         status: "ready", accept: "", badges: ["fast", "clientside"] }
+  { slug: "timestamp",         category: "network", icon: "Clock",         status: "ready", accept: "", badges: ["fast", "clientside"] },
+
+  { slug: "stopwatch", category: "time", icon: "Timer", status: "ready", accept: "", badges: ["new", "clientside"] },
+  { slug: "timer", category: "time", icon: "AlarmClock", status: "ready", accept: "", badges: ["new", "clientside"] },
+  { slug: "pomodoro-timer", category: "time", icon: "Apple", status: "ready", accept: "", badges: ["new", "clientside"] },
+  { slug: "countdown-timer", category: "time", icon: "CalendarClock", status: "ready", accept: "", badges: ["new", "clientside"] },
+  { slug: "world-clock", category: "time", icon: "Globe", status: "ready", accept: "", badges: ["new", "clientside"] },
+  { slug: "metronome", category: "media", icon: "Drum", status: "ready", accept: "", badges: ["new", "clientside"] },
+  { slug: "tone-generator", category: "media", icon: "AudioWaveform", status: "ready", accept: "", badges: ["new", "clientside"] },
+  { slug: "noise-generator", category: "media", icon: "Waves", status: "ready", accept: "", badges: ["new", "clientside"] },
+  { slug: "qr-scanner", category: "generation", icon: "ScanQrCode", status: "ready", accept: "image/*", badges: ["new", "clientside"], group: "codes" }
 ];
 
 export const tools: ToolDefinition[] = [...coreTools, ...packTools];
