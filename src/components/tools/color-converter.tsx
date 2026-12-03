@@ -5,6 +5,7 @@ import { Check, Copy } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { OptionsPanel, FieldRow, TextInput } from "@/components/options-panel";
+import { useTextHandoff } from "@/lib/handoff";
 
 type RGB = { r: number; g: number; b: number; a: number };
 
@@ -165,6 +166,8 @@ export default function ColorConverterTool({
     setCopied(id);
     window.setTimeout(() => setCopied(null), 1200);
   };
+
+  useTextHandoff(setInput);
 
   return (
     <>

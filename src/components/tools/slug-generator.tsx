@@ -5,6 +5,7 @@ import { Check, Copy } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { OptionsPanel, FieldRow, TextInput, Toggle } from "@/components/options-panel";
+import { useTextHandoff } from "@/lib/handoff";
 
 const TR_MAP: Record<string, string> = {
   ç: "c", Ç: "c", ğ: "g", Ğ: "g", ı: "i", İ: "i", ö: "o", Ö: "o",
@@ -53,6 +54,8 @@ export default function SlugGeneratorTool({
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1200);
   };
+
+  useTextHandoff(setText);
 
   return (
     <>

@@ -5,6 +5,7 @@ import { Check, Copy } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { OptionsPanel, FieldRow, Select } from "@/components/options-panel";
+import { useTextHandoff } from "@/lib/handoff";
 
 type Mode = "encode" | "decode";
 type Scope = "component" | "uri";
@@ -41,6 +42,11 @@ export default function UrlEncoderTool({
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1200);
   };
+
+  useTextHandoff((text) => {
+    setSrc(text);
+    setMode(/%[0-9a-f]{2}/i.test(text) ? "decode" : "encode");
+  });
 
   return (
     <>

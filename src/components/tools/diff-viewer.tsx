@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { OptionsPanel, FieldRow, Select } from "@/components/options-panel";
+import { useTextHandoff } from "@/lib/handoff";
 
 type Mode = "line" | "word";
 
@@ -74,6 +75,8 @@ export default function DiffViewerTool({
     }
     return { add, del, eq };
   }, [tokens]);
+
+  useTextHandoff(setLeft);
 
   return (
     <>

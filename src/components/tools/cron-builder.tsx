@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { OptionsPanel, FieldRow, TextInput } from "@/components/options-panel";
+import { useTextHandoff } from "@/lib/handoff";
 
 type Field = number[];
 
@@ -121,6 +122,8 @@ export default function CronBuilderTool({
       return [];
     }
   }, [expr]);
+
+  useTextHandoff(setExpr);
 
   return (
     <>

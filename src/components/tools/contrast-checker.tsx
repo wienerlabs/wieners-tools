@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { OptionsPanel, FieldRow, ColorInput } from "@/components/options-panel";
+import { useTextHandoff } from "@/lib/handoff";
 
 function srgb(c: number) {
   const v = c / 255;
@@ -46,6 +47,8 @@ export default function ContrastCheckerTool({}: {
     const r = ratio(fg, bg);
     return { r, vNormal: verdict(r, false), vLarge: verdict(r, true) };
   }, [fg, bg]);
+
+  useTextHandoff(setFg);
 
   return (
     <>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
+import { useTextHandoff } from "@/lib/handoff";
 
 const SAMPLE = `openapi: 3.0.3
 info:
@@ -150,6 +151,8 @@ export default function OpenApiViewerTool({}: {
       active = false;
     };
   }, [src]);
+
+  useTextHandoff(setSrc);
 
   return (
     <div className="ws-text-io" style={{ gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.4fr)" }}>

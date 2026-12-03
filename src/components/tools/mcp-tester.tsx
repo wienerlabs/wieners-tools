@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
+import { useTextHandoff } from "@/lib/handoff";
 
 const SAMPLE = `{
   "mcpServers": {
@@ -107,6 +108,8 @@ export default function McpTesterTool({}: {
 }) {
   const [src, setSrc] = useState(SAMPLE);
   const result = useMemo(() => analyze(src), [src]);
+
+  useTextHandoff(setSrc);
 
   return (
     <>

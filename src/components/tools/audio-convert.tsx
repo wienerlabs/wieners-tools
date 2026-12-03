@@ -8,6 +8,7 @@ import { OptionsPanel, FieldRow, Select, NumberInput } from "@/components/option
 import { content } from "@/lib/content";
 import { downloadBlob } from "@/lib/tools/utils";
 import { blobFromOutput, fetchFile, getFFmpeg } from "@/lib/ffmpeg";
+import { useFileHandoff } from "@/lib/handoff";
 
 type Format = "mp3" | "wav" | "ogg";
 
@@ -52,6 +53,8 @@ export default function AudioConvertTool({
       setBusy(false);
     }
   };
+
+  useFileHandoff("audio/*", (files) => setFile(files[0]));
 
   return (
     <>

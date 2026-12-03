@@ -36,7 +36,7 @@ const tr: LegalUi = {
   cookieLabel: "Çerezler",
   banner: {
     title: "Çerez tercihleri",
-    text: "Bu sürümde yalnızca tercihlerinizi hatırlamak için zorunlu yerel depolama kullanılır. Hiçbir izleme/analitik araç yüklü değildir.",
+    text: "Yalnızca çerez tercihiniz, favori araçlarınız ve son açtığınız araçlar bu tarayıcıda saklanır. İzleme ya da analitik araç yüklü değildir.",
     acceptAll: "Tamam",
     necessaryOnly: "Sadece gerekli",
     learnMore: "Çerez politikasını aç"
@@ -78,13 +78,15 @@ const tr: LegalUi = {
   },
   cookies: {
     title: "Çerez politikası",
-    description: "Sitede yalnızca tercihinizi hatırlamak için bir tane yerel depolama kaydı vardır.",
+    description: "Sitede yalnızca bu tarayıcıda tutulan birkaç yerel depolama kaydı vardır: çerez tercihiniz, favorileriniz ve son açtığınız araçlar.",
     updatedAt: "1 Mayıs 2026",
     sections: [
       {
         title: "Aktif olan kayıtlar",
         bullets: [
-          "`wieners_tools_cookie_choice_v1` — çerez bannerı seçiminiz",
+          "`wieners_tools_cookie_choice_v1`: çerez bannerı seçiminiz",
+          "`wieners_tools_favorites_v1`: yıldızladığınız araçlar",
+          "`wieners_tools_recents_v1`: son açtığınız araçlar (\"Sadece gerekli\" seçerseniz tutulmaz)",
           "AI araçlarında: model dosyalarını saklayan Cache Storage girdileri (yalnızca o aracı kullandıysanız)"
         ]
       },
@@ -110,7 +112,7 @@ const en: LegalUi = {
   cookieLabel: "Cookies",
   banner: {
     title: "Cookie preferences",
-    text: "This site only stores a single local preference entry. No analytics, ads or tracking are loaded.",
+    text: "Only your cookie choice, favorite tools and recently opened tools are stored in this browser. No analytics, ads or tracking are loaded.",
     acceptAll: "OK",
     necessaryOnly: "Necessary only",
     learnMore: "Open cookie policy"
@@ -152,13 +154,15 @@ const en: LegalUi = {
   },
   cookies: {
     title: "Cookie policy",
-    description: "Only a single local preference entry is stored.",
+    description: "Only a few local storage entries are kept in this browser: your cookie choice, your favorites and recently opened tools.",
     updatedAt: "May 1, 2026",
     sections: [
       {
         title: "Active storage",
         bullets: [
-          "`wieners_tools_cookie_choice_v1` — your banner choice",
+          "`wieners_tools_cookie_choice_v1`: your banner choice",
+          "`wieners_tools_favorites_v1`: tools you starred",
+          "`wieners_tools_recents_v1`: tools you opened recently (not kept if you choose \"Necessary only\")",
           "AI tools: Cache Storage entries that hold model weights (only if you used the tool)"
         ]
       },
@@ -184,7 +188,7 @@ const de: LegalUi = {
   cookieLabel: "Cookies",
   banner: {
     title: "Cookie-Einstellungen",
-    text: "Es wird nur ein lokaler Eintrag für Ihre Präferenz gespeichert. Keine Analytics, keine Werbung, kein Tracking.",
+    text: "Gespeichert werden nur Ihre Cookie-Auswahl, Ihre Favoriten und zuletzt geöffnete Werkzeuge, und zwar nur in diesem Browser. Keine Analytics, keine Werbung, kein Tracking.",
     acceptAll: "OK",
     necessaryOnly: "Nur notwendige",
     learnMore: "Cookie-Richtlinie öffnen"
@@ -226,13 +230,15 @@ const de: LegalUi = {
   },
   cookies: {
     title: "Cookie-Richtlinie",
-    description: "Es wird nur ein lokaler Präferenz-Eintrag gespeichert.",
+    description: "In diesem Browser werden nur wenige lokale Einträge gespeichert: Cookie-Auswahl, Favoriten und zuletzt geöffnete Werkzeuge.",
     updatedAt: "1. Mai 2026",
     sections: [
       {
         title: "Aktive Speicherung",
         bullets: [
-          "`wieners_tools_cookie_choice_v1` — Ihre Banner-Auswahl",
+          "`wieners_tools_cookie_choice_v1`: Ihre Banner-Auswahl",
+          "`wieners_tools_favorites_v1`: markierte Werkzeuge",
+          "`wieners_tools_recents_v1`: zuletzt geöffnete Werkzeuge (nicht gespeichert bei \"Nur notwendige\")",
           "KI-Werkzeuge: Cache-Storage-Einträge mit Modelldateien (nur wenn benutzt)"
         ]
       },
@@ -258,7 +264,7 @@ const ar: LegalUi = {
   cookieLabel: "ملفات الارتباط",
   banner: {
     title: "تفضيلات ملفات الارتباط",
-    text: "يخزّن الموقع تفضيلاً محلياً واحداً فقط. لا تحليلات ولا إعلانات ولا تتبع.",
+    text: "يُحفظ في هذا المتصفح فقط اختيارك لملفات الارتباط وأدواتك المفضلة وآخر الأدوات التي فتحتها. لا تحليلات ولا إعلانات ولا تتبع.",
     acceptAll: "حسناً",
     necessaryOnly: "الضرورية فقط",
     learnMore: "فتح السياسة"
@@ -300,13 +306,15 @@ const ar: LegalUi = {
   },
   cookies: {
     title: "سياسة ملفات الارتباط",
-    description: "يُخزَّن إدخال تفضيل واحد محلياً فقط.",
+    description: "تُحفظ في هذا المتصفح بضعة إدخالات محلية فقط: اختيار ملفات الارتباط والمفضلة وآخر الأدوات المفتوحة.",
     updatedAt: "1 مايو 2026",
     sections: [
       {
         title: "التخزين النشط",
         bullets: [
-          "`wieners_tools_cookie_choice_v1` — اختيارك في الشريط",
+          "`wieners_tools_cookie_choice_v1`: اختيارك في الشريط",
+          "`wieners_tools_favorites_v1`: الأدوات التي ميّزتها بنجمة",
+          "`wieners_tools_recents_v1`: آخر الأدوات التي فتحتها (لا تُحفظ إذا اخترت \"الضرورية فقط\")",
           "أدوات الذكاء الاصطناعي: مدخلات Cache Storage تحتفظ بأوزان النماذج (فقط عند الاستخدام)"
         ]
       },

@@ -7,6 +7,7 @@ import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { OptionsPanel, FieldRow, Select, TextInput } from "@/components/options-panel";
 import { content } from "@/lib/content";
 import { downloadBlob } from "@/lib/tools/utils";
+import { useFileHandoff } from "@/lib/handoff";
 
 type Mode = "single" | "ranges";
 
@@ -80,6 +81,8 @@ export default function PdfSplitTool({
       setBusy(false);
     }
   };
+
+  useFileHandoff(".pdf,application/pdf", (files) => void onFile(files[0]));
 
   return (
     <>

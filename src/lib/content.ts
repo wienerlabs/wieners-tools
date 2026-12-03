@@ -1,5 +1,25 @@
 import type { Locale } from "./i18n";
 
+export type DropKind =
+  | "image"
+  | "pdf"
+  | "video"
+  | "audio"
+  | "svg"
+  | "json"
+  | "csv"
+  | "text"
+  | "file"
+  | "jwt"
+  | "url"
+  | "base64"
+  | "sql"
+  | "yaml"
+  | "cron"
+  | "color"
+  | "curl"
+  | "timestamp";
+
 export type SiteContent = {
   meta: {
     title: string;
@@ -19,6 +39,35 @@ export type SiteContent = {
     badgeAi: string;
     badgeBeta: string;
     badgeNew: string;
+  };
+  launcher: {
+    searchButton: string;
+    palettePlaceholder: string;
+    paletteEmpty: string;
+    paletteTools: string;
+    palettePages: string;
+    paletteFavorites: string;
+    paletteRecents: string;
+    hintNavigate: string;
+    hintOpen: string;
+    hintClose: string;
+    dropTitle: string;
+    dropText: string;
+    dropChoose: string;
+    dropPaste: string;
+    dropPrivacy: string;
+    dropFound: string;
+    dropTextFound: string;
+    dropNone: string;
+    dropClear: string;
+    dropPasteFailed: string;
+    favorites: string;
+    recents: string;
+    clearRecents: string;
+    addFavorite: string;
+    removeFavorite: string;
+    seeAll: string;
+    kinds: Record<DropKind, string>;
   };
   nav: {
     menu: string;
@@ -238,6 +287,35 @@ export const content: Record<Locale, SiteContent> = {
       badgeAi: "AI",
       badgeBeta: "Beta",
       badgeNew: "Yeni"
+    },
+    launcher: {
+      searchButton: "Ara",
+      palettePlaceholder: "Araç ya da sayfa ara",
+      paletteEmpty: "Eşleşen bir şey bulamadık.",
+      paletteTools: "Araçlar",
+      palettePages: "Sayfalar",
+      paletteFavorites: "Favoriler",
+      paletteRecents: "Son kullanılanlar",
+      hintNavigate: "gezin",
+      hintOpen: "aç",
+      hintClose: "kapat",
+      dropTitle: "Bir dosya bırakın, aracı biz bulalım",
+      dropText: "Görsel, PDF, video, ses ya da metin: hangi araçların açabileceğini hemen gösteririz.",
+      dropChoose: "Dosya seç",
+      dropPaste: "Yapıştır",
+      dropPrivacy: "Dosyanız cihazınızdan çıkmaz",
+      dropFound: "{count} araç bu dosyayı açabilir",
+      dropTextFound: "{count} araç bu metinle çalışır",
+      dropNone: "Bu dosya türü için henüz bir aracımız yok.",
+      dropClear: "Temizle",
+      dropPasteFailed: "Panoya erişilemedi. Ctrl+V ya da ⌘V ile yapıştırmayı deneyin.",
+      favorites: "Favorileriniz",
+      recents: "Son kullandıklarınız",
+      clearRecents: "Geçmişi temizle",
+      addFavorite: "Favorilere ekle",
+      removeFavorite: "Favorilerden çıkar",
+      seeAll: "Tümünü gör ({count})",
+      kinds: { image: "Görsel", pdf: "PDF", video: "Video", audio: "Ses", svg: "SVG", json: "JSON", csv: "CSV", text: "Metin", file: "Dosya", jwt: "JWT", url: "Bağlantı", base64: "Base64", sql: "SQL", yaml: "YAML", cron: "Cron", color: "Renk", curl: "cURL", timestamp: "Zaman damgası" }
     },
     nav: {
       menu: "Menü",
@@ -532,6 +610,35 @@ export const content: Record<Locale, SiteContent> = {
       badgeBeta: "Beta",
       badgeNew: "New"
     },
+    launcher: {
+      searchButton: "Search",
+      palettePlaceholder: "Search tools and pages",
+      paletteEmpty: "Nothing matches that.",
+      paletteTools: "Tools",
+      palettePages: "Pages",
+      paletteFavorites: "Favorites",
+      paletteRecents: "Recent",
+      hintNavigate: "navigate",
+      hintOpen: "open",
+      hintClose: "close",
+      dropTitle: "Drop a file, we find the tool",
+      dropText: "Image, PDF, video, audio or text: we show which tools can open it right away.",
+      dropChoose: "Choose file",
+      dropPaste: "Paste",
+      dropPrivacy: "Your file stays on your device",
+      dropFound: "{count} tools can open this file",
+      dropTextFound: "{count} tools work with this text",
+      dropNone: "We don't have a tool for this file type yet.",
+      dropClear: "Clear",
+      dropPasteFailed: "Couldn't read the clipboard. Try Ctrl+V or ⌘V.",
+      favorites: "Your favorites",
+      recents: "Recently used",
+      clearRecents: "Clear history",
+      addFavorite: "Add to favorites",
+      removeFavorite: "Remove from favorites",
+      seeAll: "See all ({count})",
+      kinds: { image: "Image", pdf: "PDF", video: "Video", audio: "Audio", svg: "SVG", json: "JSON", csv: "CSV", text: "Text", file: "File", jwt: "JWT", url: "Link", base64: "Base64", sql: "SQL", yaml: "YAML", cron: "Cron", color: "Color", curl: "cURL", timestamp: "Timestamp" }
+    },
     nav: {
       menu: "Menu",
       close: "Close",
@@ -825,6 +932,35 @@ export const content: Record<Locale, SiteContent> = {
       badgeBeta: "Beta",
       badgeNew: "Neu"
     },
+    launcher: {
+      searchButton: "Suchen",
+      palettePlaceholder: "Werkzeuge und Seiten suchen",
+      paletteEmpty: "Keine Treffer.",
+      paletteTools: "Werkzeuge",
+      palettePages: "Seiten",
+      paletteFavorites: "Favoriten",
+      paletteRecents: "Zuletzt verwendet",
+      hintNavigate: "navigieren",
+      hintOpen: "öffnen",
+      hintClose: "schließen",
+      dropTitle: "Datei ablegen, wir finden das Werkzeug",
+      dropText: "Bild, PDF, Video, Audio oder Text: Wir zeigen sofort, welche Werkzeuge damit arbeiten.",
+      dropChoose: "Datei wählen",
+      dropPaste: "Einfügen",
+      dropPrivacy: "Die Datei bleibt auf deinem Gerät",
+      dropFound: "{count} Werkzeuge können diese Datei öffnen",
+      dropTextFound: "{count} Werkzeuge arbeiten mit diesem Text",
+      dropNone: "Für diesen Dateityp gibt es noch kein Werkzeug.",
+      dropClear: "Leeren",
+      dropPasteFailed: "Zwischenablage nicht lesbar. Versuche Strg+V oder ⌘V.",
+      favorites: "Deine Favoriten",
+      recents: "Zuletzt verwendet",
+      clearRecents: "Verlauf löschen",
+      addFavorite: "Zu Favoriten hinzufügen",
+      removeFavorite: "Aus Favoriten entfernen",
+      seeAll: "Alle anzeigen ({count})",
+      kinds: { image: "Bild", pdf: "PDF", video: "Video", audio: "Audio", svg: "SVG", json: "JSON", csv: "CSV", text: "Text", file: "Datei", jwt: "JWT", url: "Link", base64: "Base64", sql: "SQL", yaml: "YAML", cron: "Cron", color: "Farbe", curl: "cURL", timestamp: "Zeitstempel" }
+    },
     nav: {
       menu: "Menü",
       close: "Schließen",
@@ -1117,6 +1253,35 @@ export const content: Record<Locale, SiteContent> = {
       badgeAi: "ذكاء",
       badgeBeta: "تجريبي",
       badgeNew: "جديد"
+    },
+    launcher: {
+      searchButton: "بحث",
+      palettePlaceholder: "ابحث عن أداة أو صفحة",
+      paletteEmpty: "لا توجد نتائج.",
+      paletteTools: "الأدوات",
+      palettePages: "الصفحات",
+      paletteFavorites: "المفضلة",
+      paletteRecents: "المستخدمة مؤخراً",
+      hintNavigate: "تنقّل",
+      hintOpen: "فتح",
+      hintClose: "إغلاق",
+      dropTitle: "أفلت ملفاً ونحن نجد الأداة",
+      dropText: "صورة أو PDF أو فيديو أو صوت أو نص: نعرض فوراً الأدوات التي تفتحه.",
+      dropChoose: "اختر ملفاً",
+      dropPaste: "لصق",
+      dropPrivacy: "ملفك يبقى على جهازك",
+      dropFound: "{count} أدوات يمكنها فتح هذا الملف",
+      dropTextFound: "{count} أدوات تعمل مع هذا النص",
+      dropNone: "لا توجد أداة لهذا النوع من الملفات بعد.",
+      dropClear: "مسح",
+      dropPasteFailed: "تعذّرت قراءة الحافظة. جرّب Ctrl+V أو ⌘V.",
+      favorites: "مفضلتك",
+      recents: "المستخدمة مؤخراً",
+      clearRecents: "مسح السجل",
+      addFavorite: "أضف إلى المفضلة",
+      removeFavorite: "أزل من المفضلة",
+      seeAll: "عرض الكل ({count})",
+      kinds: { image: "صورة", pdf: "PDF", video: "فيديو", audio: "صوت", svg: "SVG", json: "JSON", csv: "CSV", text: "نص", file: "ملف", jwt: "JWT", url: "رابط", base64: "Base64", sql: "SQL", yaml: "YAML", cron: "Cron", color: "لون", curl: "cURL", timestamp: "طابع زمني" }
     },
     nav: {
       menu: "القائمة",

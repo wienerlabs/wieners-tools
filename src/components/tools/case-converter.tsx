@@ -5,6 +5,7 @@ import { Check, Copy } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { OptionsPanel, FieldRow, TextArea } from "@/components/options-panel";
+import { useTextHandoff } from "@/lib/handoff";
 
 function tokens(input: string): string[] {
   return input
@@ -73,6 +74,8 @@ export default function CaseConverterTool({}: {
     setCopied(id);
     window.setTimeout(() => setCopied(null), 1200);
   };
+
+  useTextHandoff(setText);
 
   return (
     <>

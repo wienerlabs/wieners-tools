@@ -8,6 +8,7 @@ import { OptionsPanel, FieldRow, Select } from "@/components/options-panel";
 import { content } from "@/lib/content";
 import { downloadBlob } from "@/lib/tools/utils";
 import { blobFromOutput, fetchFile, getFFmpeg } from "@/lib/ffmpeg";
+import { useFileHandoff } from "@/lib/handoff";
 
 type Format = "mp3" | "wav";
 
@@ -49,6 +50,8 @@ export default function ExtractAudioTool({
       setBusy(false);
     }
   };
+
+  useFileHandoff("video/*", (files) => setFile(files[0]));
 
   return (
     <>

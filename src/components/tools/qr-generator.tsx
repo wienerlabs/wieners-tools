@@ -8,6 +8,7 @@ import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { OptionsPanel, FieldRow, NumberInput, Select, ColorInput, TextArea } from "@/components/options-panel";
 import { content } from "@/lib/content";
 import { downloadBlob } from "@/lib/tools/utils";
+import { useTextHandoff } from "@/lib/handoff";
 
 type Level = "L" | "M" | "Q" | "H";
 
@@ -61,6 +62,8 @@ export default function QRGeneratorTool({
     const blob = await res.blob();
     downloadBlob(blob, "qr.png");
   };
+
+  useTextHandoff(setText);
 
   return (
     <>

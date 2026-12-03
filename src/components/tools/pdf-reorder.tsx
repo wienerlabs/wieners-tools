@@ -6,6 +6,7 @@ import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { content } from "@/lib/content";
 import { downloadBlob } from "@/lib/tools/utils";
+import { useFileHandoff } from "@/lib/handoff";
 
 export default function PdfReorderTool({
   locale
@@ -63,6 +64,8 @@ export default function PdfReorderTool({
       setBusy(false);
     }
   };
+
+  useFileHandoff(".pdf,application/pdf", (files) => void onFile(files[0]));
 
   return (
     <>

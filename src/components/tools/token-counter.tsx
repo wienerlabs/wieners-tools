@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { OptionsPanel, FieldRow, NumberInput } from "@/components/options-panel";
+import { useTextHandoff } from "@/lib/handoff";
 
 type Price = { input: number; output: number };
 
@@ -96,6 +97,8 @@ export default function TokenCounterTool({ i18n }: { locale: Locale; tool: ToolD
 
   const charCount = text.length;
   const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
+
+  useTextHandoff(setText);
 
   return (
     <>

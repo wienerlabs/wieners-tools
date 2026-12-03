@@ -5,6 +5,7 @@ import { Loader2, Send } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { OptionsPanel, FieldRow, Select, TextInput, TextArea } from "@/components/options-panel";
+import { useTextHandoff } from "@/lib/handoff";
 
 type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | "HEAD";
 
@@ -72,6 +73,8 @@ export default function HttpRequestTool({
       setBusy(false);
     }
   };
+
+  useTextHandoff(setUrl);
 
   return (
     <>

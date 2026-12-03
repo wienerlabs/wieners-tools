@@ -7,6 +7,7 @@ import type { ToolDefinition, ToolI18n } from "@/lib/tools/types";
 import { OptionsPanel, FieldRow, Slider } from "@/components/options-panel";
 import { content } from "@/lib/content";
 import { downloadBlob } from "@/lib/tools/utils";
+import { useFileHandoff } from "@/lib/handoff";
 
 function autoLevels(data: Uint8ClampedArray) {
   let min = 255, max = 0;
@@ -111,6 +112,8 @@ export default function PhotoRestoreTool({
       if (blob) downloadBlob(blob, file.name.replace(/\.[^.]+$/, "") + "-restored.png");
     }, "image/png");
   };
+
+  useFileHandoff("image/*", (files) => setFile(files[0]));
 
   return (
     <>

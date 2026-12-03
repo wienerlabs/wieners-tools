@@ -8,6 +8,7 @@ import { navFor, type NavGroup } from "@/lib/nav";
 import { siteName } from "@/lib/site";
 import { BrandMark } from "@/components/brand-mark";
 import { SiteNav } from "@/components/site-nav";
+import { CommandPalette } from "@/components/command-palette";
 
 type SiteShellProps = {
   locale: Locale;
@@ -31,6 +32,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       groups={[nav.tools, nav.resources, nav.more]}
       menuLabel={ui.nav.menu}
       closeLabel={ui.nav.close}
+      searchLabel={ui.launcher.searchButton}
       language={languageOption(locale)}
       languages={locales.filter((item) => item !== locale).map(languageOption)}
     />
@@ -114,11 +116,26 @@ export function SiteFooter({ locale }: { locale: Locale }) {
 }
 
 export function SiteShell({ locale, children, variant = "wide" }: SiteShellProps) {
+  const launcher = content[locale].launcher;
   return (
     <div className={`ws-shell ${variant === "compact" ? "is-compact" : ""}`} id="top">
       <SiteHeader locale={locale} />
       <main className="ws-canvas">{children}</main>
       <SiteFooter locale={locale} />
+      <CommandPalette
+        locale={locale}
+        labels={{
+          placeholder: launcher.palettePlaceholder,
+          empty: launcher.paletteEmpty,
+          tools: launcher.paletteTools,
+          pages: launcher.palettePages,
+          favorites: launcher.paletteFavorites,
+          recents: launcher.paletteRecents,
+          hintNavigate: launcher.hintNavigate,
+          hintOpen: launcher.hintOpen,
+          hintClose: launcher.hintClose
+        }}
+      />
     </div>
   );
 }
