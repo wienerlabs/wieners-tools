@@ -9,26 +9,35 @@ export type PackOption =
   | (OptionBase & { type: "select"; choices: string[]; value: string })
   | (OptionBase & { type: "toggle"; value: boolean })
   | (OptionBase & { type: "text"; value: string; valueTr?: string })
-  | (OptionBase & { type: "number"; value: number; min: number; max: number; step?: number });
+  | (OptionBase & { type: "number"; value: number; min: number; max: number; step?: number })
+  | (OptionBase & { type: "date"; value: string })
+  | (OptionBase & { type: "time"; value: string });
 
 export type Metric = [string, string | number];
 
 export type TextResult =
   | { kind: "text"; text: string; meta?: Metric[] }
   | { kind: "variants"; rows: Array<[string, string]> }
-  | { kind: "stats"; metrics: Metric[]; rows?: Array<[string, number]>; rowsHead?: [string, string] }
+  | {
+      kind: "stats";
+      metrics: Metric[];
+      rows?: Array<[string, number]>;
+      rowsHead?: [string, string];
+      table?: { head: string[]; rows: string[][] };
+    }
   | { kind: "html"; html: string }
   | { kind: "table"; head: string[]; rows: string[][] };
 
 export type RunContext = { locale: string; random: () => number; label: (key: string) => string };
 
-export type PreviewStyle = "transform" | "lines" | "chips" | "stat" | "kv" | "code" | "table" | "doc" | "convert";
+export type PreviewStyle = "transform" | "lines" | "chips" | "stat" | "kv" | "code" | "table" | "doc" | "convert" | "calc";
 
 export type TextSpec = {
   slug: string;
   icon: string;
   group: string;
   sample: Localized;
+  input?: boolean;
   options?: PackOption[];
   run: (input: string, options: Options, context: RunContext) => string | TextResult;
   preview: PreviewStyle;

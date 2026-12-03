@@ -5,6 +5,7 @@ import { packSpec } from "@/lib/tools/packs";
 import { markdownBlocks } from "@/lib/tools/packs/markdown";
 import { defaultOptions, localize, normalizeResult, resultText } from "@/lib/tools/packs/runtime";
 import { getToolI18n } from "@/lib/tools/i18n";
+import { content } from "@/lib/content";
 import { seeded } from "./compute";
 
 const DOT = String.fromCharCode(0xb7);
@@ -35,7 +36,8 @@ export function packPreview(slug: string, locale: Locale): PreviewSpec | null {
   const i18n = getToolI18n(slug, locale);
   const label = (key: string) => i18n.options?.[key] ?? key;
   const sample = localize(spec.sample, locale);
-  const result = normalizeResult(spec.run(sample, defaultOptions(spec, locale), { locale, random: seeded(7), label }));
+  const options = defaultOptions(spec, locale);
+  const result = normalizeResult(spec.run(sample, options, { locale, random: seeded(7), label }));
   const output = resultText(result);
 
   switch (spec.preview) {
@@ -76,5 +78,18 @@ export function packPreview(slug: string, locale: Locale): PreviewSpec | null {
       return null;
     case "doc":
       return { kind: "doc", blocks: markdownBlocks(sample).slice(0, 5) };
+    case "calc": {
+      const [first] = metricRows(result, label);
+      if (!first) return null;
+      const engine = content[locale].engine;
+      const rows = (spec.options ?? []).slice(0, 3).map((option): [string, string] => {
+        const value = options[option.id];
+        if (option.type === "select") return [label(option.id), i18n.options?.[`${option.id}:${value}`] ?? String(value)];
+        if (option.type === "toggle") return [label(option.id), value ? engine.on : engine.off];
+        if (option.type === "number") return [label(option.id), new Intl.NumberFormat(locale).format(Number(value))];
+        return [label(option.id), String(value)];
+      });
+      return { kind: "calc", rows, result: first };
+    }
   }
 }

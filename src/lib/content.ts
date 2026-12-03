@@ -89,6 +89,7 @@ export type SiteContent = {
     lines: string;
     preview: string;
     options: string;
+    values: string;
   };
   browse: {
     eyebrow: string;
@@ -361,7 +362,8 @@ export const content: Record<Locale, SiteContent> = {
       chars: "{count} karakter",
       lines: "{count} satır",
       preview: "Önizleme",
-      options: "Ayarlar"
+      options: "Ayarlar",
+      values: "Değerler"
     },
     browse: {
       eyebrow: "Kategori",
@@ -708,7 +710,8 @@ export const content: Record<Locale, SiteContent> = {
       chars: "{count} characters",
       lines: "{count} lines",
       preview: "Preview",
-      options: "Options"
+      options: "Options",
+      values: "Values"
     },
     browse: {
       eyebrow: "Category",
@@ -1055,7 +1058,8 @@ export const content: Record<Locale, SiteContent> = {
       chars: "{count} Zeichen",
       lines: "{count} Zeilen",
       preview: "Vorschau",
-      options: "Optionen"
+      options: "Optionen",
+      values: "Werte"
     },
     browse: {
       eyebrow: "Kategorie",
@@ -1402,7 +1406,8 @@ export const content: Record<Locale, SiteContent> = {
       chars: "{count} حرفًا",
       lines: "{count} سطرًا",
       preview: "معاينة",
-      options: "الخيارات"
+      options: "الخيارات",
+      values: "القيم"
     },
     browse: {
       eyebrow: "الفئة",

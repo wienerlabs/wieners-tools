@@ -14,7 +14,8 @@ export type CategoryId =
   | "api"
   | "security"
   | "network"
-  | "text";
+  | "text"
+  | "calculators";
 
 export type ToolStatus = "ready" | "beta" | "soon";
 
@@ -33,7 +34,7 @@ export type ToolDefinition = {
   group?: string;
 };
 
-export type EngineId = "text" | "markdown";
+export type EngineId = "text" | "markdown" | "calc";
 
 export type ToolI18n = {
   name: string;

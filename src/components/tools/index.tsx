@@ -149,7 +149,8 @@ export const TOOL_COMPONENTS: Record<string, ComponentType<ToolComponentProps>> 
 
 const ENGINE_COMPONENTS: Record<EngineId, ComponentType<ToolComponentProps>> = {
   text: dynamic(() => import("./engines/text"), { ssr: false, loading: Loader }),
-  markdown: dynamic(() => import("./engines/markdown"), { ssr: false, loading: Loader })
+  markdown: dynamic(() => import("./engines/markdown"), { ssr: false, loading: Loader }),
+  calc: dynamic(() => import("./engines/calc"), { ssr: false, loading: Loader })
 };
 
 export function getToolComponent(slug: string, engine?: EngineId): ComponentType<ToolComponentProps> | null {
