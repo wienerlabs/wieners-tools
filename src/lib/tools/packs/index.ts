@@ -2,12 +2,14 @@ import type { CategoryId, EngineId, ToolDefinition } from "../types";
 import type { TextSpec } from "./types";
 import { TEXT_SPECS } from "./text";
 import { MARKDOWN_SPECS } from "./markdown";
+import { CALC_SPECS } from "./calc";
 
 type Pack = { engine: EngineId; category: CategoryId; specs: TextSpec[] };
 
 const PACKS: Pack[] = [
   { engine: "text", category: "text", specs: TEXT_SPECS },
-  { engine: "markdown", category: "text", specs: MARKDOWN_SPECS }
+  { engine: "markdown", category: "text", specs: MARKDOWN_SPECS },
+  { engine: "calc", category: "calculators", specs: CALC_SPECS }
 ];
 
 const FEATURED = [
@@ -18,7 +20,15 @@ const FEATURED = [
   "markdown-editor",
   "remove-duplicate-lines",
   "sort-lines",
-  "extract-emails"
+  "extract-emails",
+  "vat-calculator",
+  "loan-calculator",
+  "percentage-calculator",
+  "unit-converter",
+  "date-difference",
+  "age-calculator",
+  "bmi-calculator",
+  "compound-interest"
 ];
 
 const entries = PACKS.flatMap((pack) => pack.specs.map((spec) => ({ pack, spec })));

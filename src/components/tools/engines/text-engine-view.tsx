@@ -65,7 +65,39 @@ function OptionControl({
           <TextInput value={String(value)} onChange={onChange} />
         </FieldRow>
       );
+    case "date":
+    case "time":
+      return (
+        <FieldRow label={title}>
+          <input className="ws-text-input" type={option.type} value={String(value)} onChange={(event) => onChange(event.target.value)} />
+        </FieldRow>
+      );
   }
+}
+
+function DataTable({ head, rows }: { head: string[]; rows: string[][] }) {
+  return (
+    <div className="ws-engine-table-wrap">
+      <table className="ws-engine-table">
+        <thead>
+          <tr>
+            {head.map((cell) => (
+              <th key={cell}>{cell}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, index) => (
+            <tr key={index}>
+              {row.map((cell, column) => (
+                <td key={column}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 }
 
 function CopyButton({ text, ui, compact = false }: { text: string; ui: EngineUi; compact?: boolean }) {
@@ -137,7 +169,7 @@ function ResultBody({
     case "stats":
       return (
         <>
-          <dl className="ws-engine-stats">
+          <dl className={`ws-engine-stats${spec.input === false ? " is-calc" : ""}`}>
             {result.metrics.map(([key, value]) => (
               <div key={key}>
                 <dt>{label(key)}</dt>
@@ -165,6 +197,7 @@ function ResultBody({
               </tbody>
             </table>
           ) : null}
+          {result.table ? <DataTable head={result.table.head.map((key) => label(key))} rows={result.table.rows} /> : null}
         </>
       );
     case "html":
@@ -174,28 +207,7 @@ function ResultBody({
         <textarea dir="auto" className="ws-textarea ws-textarea-mono" value={result.html} readOnly rows={12} aria-label={ui.output} />
       );
     case "table":
-      return (
-        <div className="ws-engine-table-wrap">
-          <table className="ws-engine-table">
-            <thead>
-              <tr>
-                {result.head.map((cell) => (
-                  <th key={cell}>{cell}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {result.rows.map((row, index) => (
-                <tr key={index}>
-                  {row.map((cell, column) => (
-                    <td key={column}>{cell}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      );
+      return <DataTable head={result.head} rows={result.rows} />;
   }
 }
 
@@ -226,7 +238,7 @@ function EngineOutput({
       return { result: null, error: error instanceof Error ? error.message : String(error) };
     }
   }, [spec, input, options, locale, label]);
-  const text = outcome.result ? resultText(outcome.result) : "";
+  const text = outcome.result ? resultText(outcome.result, label) : "";
   const download = () => {
     const type = outcome.result?.kind === "html" ? "text/html" : "text/plain";
     downloadBlob(new Blob([text], { type: `${type};charset=utf-8` }), spec.file ?? "text.txt");
@@ -287,7 +299,7 @@ export function TextEngineView({
   return (
     <>
       {spec.options?.length ? (
-        <OptionsPanel title={ui.options}>
+        <OptionsPanel title={spec.input === false ? ui.values : ui.options}>
           {spec.options.map((option) => (
             <OptionControl
               key={option.id}
@@ -301,7 +313,8 @@ export function TextEngineView({
         </OptionsPanel>
       ) : null}
 
-      <div className="ws-text-io">
+      <div className={`ws-text-io${spec.input === false ? " is-single" : ""}`}>
+        {spec.input === false ? null : (
         <div className="ws-text-io-pane">
           <header className="ws-text-io-head">
             <span>
@@ -334,6 +347,7 @@ export function TextEngineView({
             aria-label={ui.input}
           />
         </div>
+        )}
 
         <EngineOutput
           key={round}

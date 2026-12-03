@@ -10,6 +10,7 @@ export const categoryOrder: CategoryId[] = [
   "metadata",
   "pdf",
   "text",
+  "calculators",
   "media",
   "design",
   "developer",
@@ -88,6 +89,11 @@ const tr: CategoryBundle = {
     name: "Metin",
     short: "Sayma, temizleme, dönüştürme",
     description: "Kelime sayın, metni temizleyin, satırları sıralayın, büyük küçük harfi ve kodlamayı değiştirin, süslü yazı üretin, Markdown düzenleyin."
+  },
+  calculators: {
+    name: "Hesaplayıcılar",
+    short: "Finans, tarih, birim, sağlık",
+    description: "KDV, kredi ve faizden yüzde, tarih ve birim çevirmeye, sağlık ve tasarım ölçülerine kadar her şeyi tarayıcıda hesaplayın."
   }
 };
 
@@ -161,6 +167,11 @@ const en: CategoryBundle = {
     name: "Text",
     short: "Count, clean, convert",
     description: "Count words, clean and sort text, change case and encodings, generate fancy text and edit Markdown, all in your browser."
+  },
+  calculators: {
+    name: "Calculators",
+    short: "Finance, dates, units, health",
+    description: "From VAT, loans and interest to percentages, dates, unit conversion, health and design units, all calculated in your browser."
   }
 };
 
@@ -234,6 +245,11 @@ const de: CategoryBundle = {
     name: "Text",
     short: "Zählen, bereinigen, umwandeln",
     description: "Wörter zählen, Text bereinigen und sortieren, Schreibweise und Kodierung ändern, Unicode-Schriften erzeugen und Markdown bearbeiten, alles im Browser."
+  },
+  calculators: {
+    name: "Rechner",
+    short: "Finanzen, Datum, Einheiten, Gesundheit",
+    description: "Von Mehrwertsteuer, Krediten und Zinsen bis zu Prozenten, Datum, Einheiten, Gesundheit und Design-Maßen, alles im Browser berechnet."
   }
 };
 
@@ -307,12 +323,20 @@ const ar: CategoryBundle = {
     name: "النصوص",
     short: "عدّ وتنظيف وتحويل",
     description: "عدّ الكلمات، تنظيف النص وترتيبه، تغيير حالة الأحرف والترميز، إنشاء نص مزخرف وتحرير Markdown، كل ذلك في متصفحك."
+  },
+  calculators: {
+    name: "الحاسبات",
+    short: "المالية والتاريخ والوحدات والصحة",
+    description: "من ضريبة القيمة المضافة والقروض والفوائد إلى النسب المئوية والتواريخ وتحويل الوحدات والصحة ووحدات التصميم، كل ذلك في متصفحك."
   }
 };
 
 export const categoryContent: Record<Locale, CategoryBundle> = { tr, en, de, ar };
 
-export const groupOrder = ["count", "clean", "lines", "case", "extract", "fancy", "encode", "markdown"];
+export const groupOrder = [
+  "count", "clean", "lines", "case", "extract", "fancy", "encode", "markdown", "finance", "business", "math", "dates", "units", "health",
+  "everyday", "design"
+];
 
 export const categoryGroups: Record<Locale, Record<string, string>> = {
   tr: {
@@ -323,7 +347,15 @@ export const categoryGroups: Record<Locale, Record<string, string>> = {
     count: "Sayma ve analiz",
     fancy: "Süslü yazı",
     encode: "Kodlama ve çözme",
-    markdown: "Markdown"
+    markdown: "Markdown",
+    finance: "Finans",
+    business: "İş ve pazarlama",
+    math: "Matematik",
+    dates: "Tarih ve saat",
+    units: "Birimler",
+    health: "Sağlık",
+    everyday: "Günlük",
+    design: "Tasarım birimleri"
   },
   en: {
     case: "Letter case",
@@ -333,7 +365,15 @@ export const categoryGroups: Record<Locale, Record<string, string>> = {
     count: "Count and analyze",
     fancy: "Fancy text",
     encode: "Encode and decode",
-    markdown: "Markdown"
+    markdown: "Markdown",
+    finance: "Finance",
+    business: "Business and marketing",
+    math: "Math",
+    dates: "Date and time",
+    units: "Units",
+    health: "Health",
+    everyday: "Everyday",
+    design: "Design units"
   },
   de: {
     case: "Groß- und Kleinschreibung",
@@ -343,7 +383,15 @@ export const categoryGroups: Record<Locale, Record<string, string>> = {
     count: "Zählen und analysieren",
     fancy: "Unicode-Schriften",
     encode: "Kodieren und dekodieren",
-    markdown: "Markdown"
+    markdown: "Markdown",
+    finance: "Finanzen",
+    business: "Business und Marketing",
+    math: "Mathematik",
+    dates: "Datum und Uhrzeit",
+    units: "Einheiten",
+    health: "Gesundheit",
+    everyday: "Alltag",
+    design: "Design-Einheiten"
   },
   ar: {
     case: "حالة الأحرف",
@@ -353,7 +401,15 @@ export const categoryGroups: Record<Locale, Record<string, string>> = {
     count: "العدّ والتحليل",
     fancy: "نص مزخرف",
     encode: "الترميز وفك الترميز",
-    markdown: "Markdown"
+    markdown: "Markdown",
+    finance: "المالية",
+    business: "الأعمال والتسويق",
+    math: "الرياضيات",
+    dates: "التاريخ والوقت",
+    units: "الوحدات",
+    health: "الصحة",
+    everyday: "الحياة اليومية",
+    design: "وحدات التصميم"
   }
 };
 

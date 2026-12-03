@@ -8960,3 +8960,22 @@ a.ws-tool-card:hover .ws-pv > * {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+.ws-text-io.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ws-engine-stats.is-calc div:first-child {
+  grid-column: 1 / -1;
+  padding: 18px 20px;
+  border-color: var(--ink);
+}
+
+.ws-engine-stats.is-calc div:first-child dd {
+  font-size: 34px;
+  letter-spacing: -0.03em;
+}
+
+.ws-text-io-pane > .ws-engine-table-wrap {
+  margin-top: 4px;
+}

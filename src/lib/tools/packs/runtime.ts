@@ -16,14 +16,17 @@ export function normalizeResult(result: string | TextResult): TextResult {
   return typeof result === "string" ? { kind: "text", text: result } : result;
 }
 
-export function resultText(result: TextResult) {
+export function resultText(result: TextResult, label: (key: string) => string = (key) => key) {
   switch (result.kind) {
     case "text":
       return result.text;
     case "variants":
       return result.rows.map(([, value]) => value).join("\n");
     case "stats":
-      return [...result.metrics, ...(result.rows ?? [])].map(([key, value]) => `${key}\t${value}`).join("\n");
+      return [
+        ...[...result.metrics, ...(result.rows ?? [])].map(([key, value]) => `${label(key)}\t${value}`),
+        ...(result.table ? ["", result.table.head.join("\t"), ...result.table.rows.map((row) => row.join("\t"))] : [])
+      ].join("\n");
     case "html":
       return result.html;
     case "table":

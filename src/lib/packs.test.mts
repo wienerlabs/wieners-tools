@@ -6,9 +6,11 @@ import { MARKDOWN_SPECS, formatMarkdown } from "./tools/packs/markdown.ts";
 import { defaultOptions, localize, normalizeResult, resultText } from "./tools/packs/runtime.ts";
 import { FANCY_STYLES, TEXT_SPECS, stylize, toPlain } from "./tools/packs/text.ts";
 import { textPackEN, textPackTR } from "./tools/packs/text-i18n.ts";
+import { CALC_SPECS } from "./tools/packs/calc.ts";
+import { calcPackEN, calcPackTR } from "./tools/packs/calc-i18n.ts";
 
-const SPECS = [...TEXT_SPECS, ...MARKDOWN_SPECS];
-const BUNDLES = { en: textPackEN, tr: textPackTR };
+const SPECS = [...TEXT_SPECS, ...MARKDOWN_SPECS, ...CALC_SPECS];
+const BUNDLES = { en: { ...textPackEN, ...calcPackEN }, tr: { ...textPackTR, ...calcPackTR } };
 
 function run(slug: string, input: string, overrides: Record<string, string | number | boolean> = {}, locale = "en") {
   const spec = SPECS.find((item) => item.slug === slug);
@@ -130,4 +132,54 @@ test("textKind recognises pasted HTML and Markdown", () => {
   assert.equal(textKind("five plain words right here"), "text");
   assert.equal(textKind("0 9 * * MON-FRI"), "cron");
   assert.equal(textKind("*/15 0 1,15 * *"), "cron");
+});
+
+const metric = (slug: string, overrides: Record<string, string | number | boolean>, key: string, locale = "en") => {
+  const result = run(slug, "", overrides, locale);
+  assert.equal(result.kind, "stats", slug);
+  return result.kind === "stats" ? String(result.metrics.find(([name]) => name === key)?.[1]) : "";
+};
+
+test("money calculators match textbook values", () => {
+  assert.equal(metric("loan-calculator", { amount: 100000, rate: 6, years: 30 }, "monthlyPayment"), "599.55");
+  assert.equal(metric("vat-calculator", { amount: 1000, rate: 20, mode: "add" }, "gross"), "1,200.00");
+  assert.equal(metric("vat-calculator", { amount: 1200, rate: 20, mode: "remove" }, "net"), "1,000.00");
+  assert.equal(metric("vat-calculator", { amount: 1200, rate: 20, mode: "remove" }, "tax"), "200.00");
+  assert.equal(metric("simple-interest", { principal: 1000, rate: 10, years: 2 }, "interest"), "200.00");
+  assert.equal(metric("break-even-calculator", { fixedCosts: 10000, unitPrice: 50, unitCost: 30 }, "breakEvenUnits"), "500");
+  assert.equal(metric("profit-margin", { cost: 60, price: 100 }, "margin"), "40%");
+});
+
+test("numbers are written out in Turkish and English", () => {
+  assert.equal(text("number-to-words", "1000", { language: "tr" }), "bin");
+  assert.equal(text("number-to-words", "1001100", { language: "tr" }), "bir milyon bin yüz");
+  assert.equal(text("number-to-words", "21", { language: "en" }), "twenty-one");
+  assert.equal(text("amount-in-words", "1234,56", { language: "tr", currency: "TRY" }), "bin iki yüz otuz dört lira elli altı kuruş");
+  assert.equal(text("amount-in-words", "1.01", { language: "en", currency: "USD" }), "one dollar and one cent");
+  for (const value of [1, 4, 9, 14, 40, 90, 400, 1994, 2026, 3999]) assert.equal(text("roman-numerals", text("roman-numerals", String(value))), String(value));
+  assert.throws(() => run("roman-numerals", "IIII"));
+});
+
+test("dates, weeks and time zones follow ISO and the zone database", () => {
+  assert.equal(metric("week-number", { date: "2026-12-03" }, "weekNumber"), "49");
+  assert.equal(metric("week-number", { date: "2021-01-03" }, "isoWeekDate"), "2020-W53-7");
+  assert.equal(metric("working-days", { startDate: "2026-03-02", endDate: "2026-03-31", includeEnd: true }, "businessDays"), "22");
+  assert.equal(metric("date-difference", { startDate: "2024-02-28", endDate: "2024-03-01" }, "days"), "2");
+  assert.equal(metric("timezone-converter", { date: "2026-12-03", time: "09:00", fromZone: "Europe/Istanbul", toZone: "America/New_York" }, "difference"), "-8:00");
+  assert.equal(metric("timezone-converter", { date: "2026-07-03", time: "09:00", fromZone: "Europe/Istanbul", toZone: "America/New_York" }, "difference"), "-7:00");
+  assert.equal(resultText(run("duration-calculator", "1h 30m\n45m\n0:30")).split("\n")[0], "total\t2:45:00");
+  assert.equal(resultText(run("duration-calculator", "1 sa 15 dk", {}, "tr")).split("\n")[0], "total\t1:15:00");
+});
+
+test("unit conversion and number parsing", () => {
+  const rows = (slug: string, input: string, overrides: Record<string, string | number | boolean> = {}) => {
+    const result = run(slug, input, overrides);
+    return result.kind === "variants" ? Object.fromEntries(result.rows) : {};
+  };
+  assert.equal(rows("temperature-converter", "", { value: 100, from: "f" })["unit.c"], "37.7778");
+  assert.equal(rows("unit-converter", "1 mi")["unit.km"], "1.609344");
+  assert.equal(rows("unit-converter", "2 dönüm")["unit.m2"], "2,000");
+  assert.equal(rows("number-base-converter", "ff", { fromBase: 16 })["base.10"], "255");
+  assert.equal(metric("average-calculator", {}, "mean"), "-");
+  assert.equal(resultText(run("average-calculator", "1.234,5\n10")).split("\n")[0], "mean\t622.25");
 });
