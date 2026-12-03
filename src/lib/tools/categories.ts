@@ -356,7 +356,7 @@ export const categoryContent: Record<Locale, CategoryBundle> = { tr, en, de, ar 
 
 export const groupOrder = [
   "count", "clean", "lines", "case", "extract", "fancy", "encode", "markdown", "finance", "business", "math", "dates", "units", "health",
-  "everyday", "design", "random", "codes", "effects", "frames", "background"
+  "everyday", "design", "random", "codes", "effects", "frames", "background", "json", "web", "git", "sql", "markup", "regex", "ip"
 ];
 
 export const categoryGroups: Record<Locale, Record<string, string>> = {
@@ -381,7 +381,14 @@ export const categoryGroups: Record<Locale, Record<string, string>> = {
     codes: "QR ve barkod",
     effects: "Efektler",
     frames: "Çerçeve ve şekil",
-    background: "Arka plan"
+    background: "Arka plan",
+    json: "JSON",
+    web: "URL ve HTTP istekleri",
+    git: "Git ve sürümler",
+    sql: "SQL",
+    markup: "CSS, HTML ve XML",
+    regex: "Düzenli ifadeler",
+    ip: "IP adresleri ve izinler"
   },
   en: {
     case: "Letter case",
@@ -404,7 +411,14 @@ export const categoryGroups: Record<Locale, Record<string, string>> = {
     codes: "QR codes and barcodes",
     effects: "Effects",
     frames: "Frames and shapes",
-    background: "Background"
+    background: "Background",
+    json: "JSON",
+    web: "URLs and HTTP requests",
+    git: "Git and versions",
+    sql: "SQL",
+    markup: "CSS, HTML and XML",
+    regex: "Regular expressions",
+    ip: "IP addresses and permissions"
   },
   de: {
     case: "Groß- und Kleinschreibung",
@@ -427,7 +441,14 @@ export const categoryGroups: Record<Locale, Record<string, string>> = {
     codes: "QR-Codes und Barcodes",
     effects: "Effekte",
     frames: "Rahmen und Formen",
-    background: "Hintergrund"
+    background: "Hintergrund",
+    json: "JSON",
+    web: "URLs und HTTP-Anfragen",
+    git: "Git und Versionen",
+    sql: "SQL",
+    markup: "CSS, HTML und XML",
+    regex: "Reguläre Ausdrücke",
+    ip: "IP-Adressen und Berechtigungen"
   },
   ar: {
     case: "حالة الأحرف",
@@ -450,7 +471,14 @@ export const categoryGroups: Record<Locale, Record<string, string>> = {
     codes: "رموز QR والباركود",
     effects: "التأثيرات",
     frames: "الإطارات والأشكال",
-    background: "الخلفية"
+    background: "الخلفية",
+    json: "JSON",
+    web: "الروابط وطلبات HTTP",
+    git: "Git والإصدارات",
+    sql: "SQL",
+    markup: "CSS وHTML وXML",
+    regex: "التعبيرات النمطية",
+    ip: "عناوين IP والأذونات"
   }
 };
 

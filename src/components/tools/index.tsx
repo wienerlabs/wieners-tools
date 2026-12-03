@@ -173,7 +173,8 @@ const ENGINE_COMPONENTS: Record<EngineId, ComponentType<ToolComponentProps>> = {
   markdown: dynamic(() => import("./engines/markdown"), { ssr: false, loading: Loader }),
   calc: dynamic(() => import("./engines/calc"), { ssr: false, loading: Loader }),
   generate: dynamic(() => import("./engines/generate"), { ssr: false, loading: Loader }),
-  image: dynamic(() => import("./engines/image"), { ssr: false, loading: Loader })
+  image: dynamic(() => import("./engines/image"), { ssr: false, loading: Loader }),
+  dev: dynamic(() => import("./engines/dev"), { ssr: false, loading: Loader })
 };
 
 export function getToolComponent(slug: string, engine?: EngineId): ComponentType<ToolComponentProps> | null {
